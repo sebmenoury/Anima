@@ -2,7 +2,7 @@
 
 Corps, Souffle, Mouvement, Équilibre
 
-Anima V0.2 reprend les huit premières planches de sept minutes et conserve **Réveil en douceur**. Pour chaque planche, le mode Découverte alterne 20 secondes de mouvement et 40 secondes de récupération. Le mode Tonique utilise 40 secondes de mouvement et 20 secondes de récupération.
+Anima propose huit séances issues des planches d’origine. Pour ces séances, les durées des mouvements et des récupérations se règlent en secondes. Par défaut, sept mouvements de 40 secondes et six récupérations de 3 secondes donnent une séance de 4 min 58 s. Le dernier réglage valide est mémorisé sur l’appareil.
 
 L’atlas reprend les 80 mouvements de référence en huit familles et les complète par des variantes et des mouvements doux. Les 40 mouvements utilisés dans les huit planches disposent d’une illustration en deux temps. Les autres fiches du référentiel donnent les consignes écrites, les zones sollicitées, la respiration, les erreurs courantes et les variantes.
 
@@ -28,7 +28,7 @@ Une fois Anima ouverte, le bouton **Mettre à jour** vérifie la version disponi
 
 ## Référentiel
 
-`data/catalogue.mjs` contient les disciplines et les fiches de la séance douce. `data/atlas.mjs` réunit les 80 fiches de référence, les variantes, les familles et les six dimensions. `data/programme.mjs` décrit les huit planches et calcule les phases de mouvement et de récupération. Les identifiants sont stables et indépendants des intitulés affichés.
+`data/catalogue.mjs` contient les disciplines et les deux fiches complémentaires illustrées. `data/atlas.mjs` réunit les 80 fiches de référence, les variantes, les familles et les six dimensions. `data/programme.mjs` décrit les huit planches et calcule les phases de mouvement et de récupération. Les identifiants sont stables et indépendants des intitulés affichés.
 
 | Entité | Structure |
 | --- | --- |
@@ -41,24 +41,11 @@ Une fiche peut apparaître dans plusieurs séances. Les temps détaillés habite
 
 Pour ajouter une fiche, prépare l’image WebP et sa description, crée un identifiant unique dans le catalogue et ajoute l’image à la liste hors ligne du service worker. Donne le même numéro à la version indiquée dans `index.html` et dans `sw.js` à chaque publication qui change les fichiers. Lorsque le référentiel s’étoffera, la liste du cache pourra être générée depuis le catalogue et seules les illustrations des séances disponibles hors ligne seront préchargées.
 
-## Les sept minutes
-
-| Étape | Durée |
-| --- | ---: |
-| Souffle debout | 1 min |
-| Cercles d’épaules | 55 s |
-| Ouverture du buste | 55 s |
-| Inclinaison latérale | 1 min, avec changement de côté à mi-temps |
-| Soulever le ciel | 1 min 15 s |
-| D’un appui à l’autre | 1 min 05 s |
-| Ancrage debout | 50 s |
-
 ## Suite du projet
 
 | Version | Objectif |
 | --- | --- |
-| V0.1 | Essayer la séance sur iPhone, vérifier la lisibilité et ajuster les consignes en pratiquant |
-| V0.2 | Reprendre les huit premières planches, ouvrir l’atlas de 80 références et essayer les deux rythmes |
+| V0.2 | Reprendre les huit premières planches, ouvrir l’atlas de 80 références et proposer des durées réglables |
 | V0.3 | Organiser les séances en parcours guidés et essayer un suivi local simple |
 | Au-delà | Structurer l’édition de plusieurs centaines de fiches et gérer les médias hors ligne par séance ou parcours |
 
@@ -68,4 +55,4 @@ Pour ajouter une fiche, prépare l’image WebP et sa description, crée un iden
 node --test
 ```
 
-Les tests contrôlent la cohérence du catalogue et du cache, les 420 secondes de la séance et le comportement du minuteur. Les croquis des exercices et la couverture ont été conçus à partir de la dernière direction graphique Anima avec le même guide masculin aux tempes grisonnantes, en lin et olive, dans une pièce éclairée naturellement.
+Les tests contrôlent la cohérence du catalogue et du cache, les durées de séance, les transitions et le comportement du minuteur. Les croquis des exercices et la couverture ont été conçus à partir de la dernière direction graphique Anima avec le même guide masculin aux tempes grisonnantes, en lin et olive, dans une pièce éclairée naturellement.

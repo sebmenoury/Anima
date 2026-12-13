@@ -1,4 +1,4 @@
-const VERSION = '0.2.1';
+const VERSION = '0.2.2';
 const CACHE = 'anima-v' + VERSION;
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
@@ -20,8 +20,7 @@ const SOURCES = [
     'squat-pulse', 'squat-sumo', 'step-jack', 'superman',
     'talons-fesses',
   ].map(image => './assets/atlas/' + image + '.webp'),
-  ...Array.from({ length: 10 }, (_, index) =>
-    './assets/mouvements/' + String(index + 1).padStart(2, '0') + '.webp'),
+  './assets/mouvements/05.webp', './assets/mouvements/09.webp',
 ];
 
 self.addEventListener('install', event => {

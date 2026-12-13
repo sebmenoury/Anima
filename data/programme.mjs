@@ -1,9 +1,10 @@
-import { seances as seancesDouces } from './catalogue.mjs';
+export const cadenceParDefaut = Object.freeze({ mouvement: 40, recuperation: 3 });
 
-export const rythmes = {
-  decouverte: { nom: 'Découverte', effort: 20, transition: 40 },
-  tonique: { nom: 'Tonique', effort: 40, transition: 20 },
-};
+export function cadenceValide(cadence) {
+  return Number.isSafeInteger(cadence?.mouvement) && cadence.mouvement > 0 &&
+    Number.isSafeInteger(cadence.recuperation) && cadence.recuperation >= 0 &&
+    Number.isSafeInteger((cadence.mouvement + cadence.recuperation) * 7_000);
+}
 
 const planches = [
   ['reveil-tonique','Réveil tonique','Un réveil complet qui alterne debout et au sol.','force','Mixte',[
@@ -32,22 +33,22 @@ const planches = [
   ]],
 ];
 
-export const programmes = [
-  ...seancesDouces.map(seance => ({ ...seance, dimension: 'souffle' })),
-  ...planches.map(([id, nom, resume, dimension, position, mouvements], index) => ({
-    id, nom, resume, dimension, position, planche: index + 1,
-    sequence: mouvements.map(code => {
-      const [mouvementId, cote] = code.split(':');
-      return { mouvementId, cote };
-    }),
-  })),
-];
+export const programmes = planches.map(([id, nom, resume, dimension, position, mouvements]) => ({
+  id, nom, resume, dimension, position,
+  sequence: mouvements.map(code => {
+    const [mouvementId, cote] = code.split(':');
+    return { mouvementId, cote };
+  }),
+}));
 
-export function preparerSequence(seance, rythme) {
-  if (!seance.planche) return seance.sequence;
-  const { effort, transition } = rythmes[rythme];
-  return seance.sequence.flatMap((etape, index) => [
-    { ...etape, mouvementIndex: index, secondes: effort, phase: 'effort' },
-    { ...etape, mouvementIndex: index, secondes: transition, phase: 'transition' },
-  ]);
+export function preparerSequence(seance, cadence = cadenceParDefaut) {
+  if (!cadenceValide(cadence)) throw new RangeError('Durées de séance invalides');
+  const { mouvement, recuperation } = cadence;
+  return seance.sequence.flatMap((etape, index) => {
+    const bloc = [{ ...etape, mouvementIndex: index, secondes: mouvement, phase: 'effort' }];
+    if (recuperation > 0 && index < seance.sequence.length - 1) {
+      bloc.push({ ...etape, mouvementIndex: index, secondes: recuperation, phase: 'transition' });
+    }
+    return bloc;
+  });
 }

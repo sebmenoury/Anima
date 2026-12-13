@@ -1,4 +1,4 @@
-import { mouvements as mouvementsDoux } from './catalogue.mjs';
+import { mouvementsComplementaires } from './catalogue.mjs';
 
 export const familles = {
   jambes: 'Jambes et fessiers',
@@ -141,7 +141,6 @@ const disciplineParFamille = {
   cardio: 'callisthenie', mobilite: 'mobilite', equilibre: 'mobilite', yoga: 'yoga',
 };
 const autresDisciplines = { 'dead-bug': 'pilates', 'pont-fessier': 'pilates', 'chat-vache': 'yoga' };
-const mouvementsParId = new Map(mouvementsDoux.map(m => [m.id, m]));
 
 const variantes = [
   ['cardio', 'planche-jacks|Planche jacks sans saut|Step plank jack|abdominaux, épaules, jambes|intermediaire|au sol||En planche sur les mains, place les pieds côte à côte.|Écarte un pied sur le côté, reviens, puis alterne.|Expire avec le pas de côté.|Tourner le bassin à chaque pas.|Fais l’exercice mains sur un support haut et stable.|Augmente légèrement le rythme.'],
@@ -152,14 +151,13 @@ const variantes = [
 
 function construire(famille, ligne, index) {
   const [id, nom, autreNom, zones, niveau, position, materiel, depart, arrivee, respiration, erreur, facile, avance] = ligne.split('|');
-  const existant = mouvementsParId.get(id);
   return {
-    ...existant, id, numero: index, nom, autreNom, famille, dimension: axes[famille],
+    id, numero: index, nom, autreNom, famille, dimension: axes[famille],
     discipline: autresDisciplines[id] || disciplineParFamille[famille],
     zones: zones.split(', '), niveau: niveaux[niveau],
     position: position[0].toUpperCase() + position.slice(1), materiel: materiel ? [materiel] : [],
     depart, arrivee, respiration, erreur, facile, avance,
-    resume: existant?.resume || arrivee, consigne: arrivee,
+    resume: arrivee, consigne: arrivee,
     paire: illustrations.has(id) ? id : undefined,
   };
 }
@@ -167,10 +165,9 @@ function construire(famille, ligne, index) {
 let numero = 0;
 const reference = Object.entries(fiches).flatMap(([famille, lignes]) =>
   lignes.map(ligne => construire(famille, ligne, ++numero)));
-const idsReference = new Set(reference.map(mouvement => mouvement.id));
 
 export const mouvementsAtlas = [
   ...reference,
   ...variantes.map(([famille, ligne]) => construire(famille, ligne)),
-  ...mouvementsDoux.filter(mouvement => !idsReference.has(mouvement.id)),
+  ...mouvementsComplementaires,
 ];

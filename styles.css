@@ -68,14 +68,9 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
 .text-link, .back { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; color: var(--olive-fonce); font-size: .86rem; font-weight: 660; }
 .text-link { padding: 0; border: 0; background: none; }
 .text-link span { font-size: 1.05rem; }
-.home-bottom { display: grid; grid-template-columns: minmax(225px, .75fr) minmax(0, 1.9fr); gap: 30px; margin: 30px 0 45px; }
-.ritual { position: relative; align-self: stretch; border: 1px solid #dbdfcf; border-radius: var(--rayon); background: #eef0e5; padding: 25px 24px 17px; }
-.ritual-mark { display: grid; place-items: center; width: 47px; height: 47px; margin: 16px 0 13px; border-radius: 50%; background: #e1e6d4; }
-.ritual-mark img { width: 29px; }
-.ritual h2 + p { color: var(--doux); margin-top: 10px; font-size: .89rem; line-height: 1.5; }
+.home-bottom { margin: 30px 0 45px; }
 .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 0; padding: 0; margin: 17px 0 5px; list-style: none; color: var(--olive-fonce); font-size: .77rem; font-weight: 610; }
 .facts li + li::before { content: '·'; margin: 0 8px; color: #777962; }
-.discover { min-width: 0; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
 .section-head h2 { margin-top: 4px; }
 .section-head > a { flex-shrink: 0; }
@@ -131,7 +126,6 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
 .practice { width: min(900px, 100%); margin: 24px auto 50px; }
 .player { grid-template-columns: 1fr 1fr; }
 .player-image { display: grid; place-items: center; overflow: hidden; }
-.player-image .miroir { transform: scaleX(-1); }
 .player-content { padding: clamp(22px, 4vw, 47px); }
 .player-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .total { font-size: .79rem; white-space: nowrap; color: var(--doux); font-variant-numeric: tabular-nums; }
@@ -162,7 +156,6 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
   .hero { min-height: 395px; }
   .hero-copy { padding-left: 37px; }
   .hero h1 { font-size: clamp(3rem, 5.6vw, 4rem); }
-  .home-bottom { gap: 20px; grid-template-columns: 220px minmax(0, 1fr); }
   .section-head > a { font-size: .75rem; }
 }
 
@@ -181,9 +174,7 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
   .hero-label { font-size: .61rem; letter-spacing: .1em; margin-bottom: 17px; }
   .hero-description { margin-top: 13px; font-size: .91rem; }
   .hero .button { margin-top: 19px; }
-  .home-bottom { grid-template-columns: 1fr; gap: 26px; margin-top: 20px; }
-  .ritual-mark { position: absolute; right: 20px; top: 6px; }
-  .ritual h2 { margin-top: 9px; }
+  .home-bottom { margin-top: 20px; }
   .footer { margin-top: 25px; }
 }
 
@@ -197,10 +188,7 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
   .hero-art img { object-position: center 54%; }
   .hero-art::after { inset: 0 0 auto; width: auto; height: 33px; background: linear-gradient(var(--creme), transparent); }
   .hero .button { margin-bottom: -5px; }
-  .home-bottom { margin: 17px 0 31px; gap: 24px; }
-  .ritual { padding: 18px 17px 11px; }
-  .ritual-mark { right: 16px; top: 2px; width: 39px; height: 39px; }
-  .ritual-mark img { width: 25px; }
+  .home-bottom { margin: 17px 0 31px; }
   .section-head { flex-wrap: wrap; align-items: start; gap: 0 15px; margin-bottom: 9px; }
   .section-head > a { min-height: 40px; }
   .featured-grid, .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -293,14 +281,12 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
 .zone-pieds::before { left: 20px; }
 .zone-pieds::after { left: 34px; }
 
-.choix-rythme { display: grid; gap: 7px; min-width: 0; margin: 19px 0 0; padding: 0; border: 0; }
-.choix-rythme legend { margin-bottom: 6px; font-size: .88rem; font-weight: 720; color: var(--olive-fonce); }
-.carte-rythme { display: flex; align-items: center; gap: 10px; border: 1px solid var(--bord); border-radius: 13px; background: var(--papier); padding: 8px 12px; cursor: pointer; }
-.carte-rythme:has(input:checked) { border-color: #9da788; background: #edf0e3; }
-.carte-rythme input { margin: 0; accent-color: var(--olive); }
-.carte-rythme span { display: grid; }
-.carte-rythme strong { font-size: .89rem; color: var(--olive-fonce); }
-.carte-rythme small { color: var(--doux); font-size: .74rem; }
+.reglages-cadence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 19px 0 0; padding: 0; border: 0; }
+.reglages-cadence legend { margin-bottom: 8px; font-size: .89rem; font-weight: 720; color: var(--olive-fonce); }
+.reglages-cadence label { display: grid; grid-template-rows: 1fr auto; gap: 6px; font-size: .78rem; color: var(--doux); }
+.reglages-cadence input { width: 100%; min-height: 44px; padding: 7px 10px; font-size: 1rem; color: var(--olive-fonce); background: var(--papier); border: 1px solid var(--bord); border-radius: 12px; }
+.reglages-cadence p { grid-column: 1 / -1; color: var(--doux); font-size: .76rem; }
+.player-note:empty { visibility: hidden; }
 
 @media (max-width: 540px) {
   .sessions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
