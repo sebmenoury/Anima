@@ -2,6 +2,7 @@ import { disciplines, mouvements as mouvementsDoux } from '../data/catalogue.mjs
 import { dimensions, familles, mouvementsAtlas as mouvements } from '../data/atlas.mjs';
 import { preparerSequence, programmes, rythmes } from '../data/programme.mjs';
 import { creerChrono, formatTemps } from './chrono.mjs';
+import { installerBoutonMiseAJour } from './mise-a-jour.mjs';
 
 const contenu = document.querySelector('#contenu');
 const navigation = [...document.querySelectorAll('.navigation a')];
@@ -542,9 +543,4 @@ window.addEventListener('pagehide', () => {
   if (page === 'pratique') interrompre();
 });
 afficherPage({ initial: true });
-
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {
-    // L’application reste utilisable en ligne.
-  });
-}
+installerBoutonMiseAJour();

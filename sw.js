@@ -1,7 +1,8 @@
-const CACHE = 'anima-v0.2.0';
+const VERSION = '0.2.1';
+const CACHE = 'anima-v' + VERSION;
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
-  './js/app.mjs', './js/chrono.mjs', './data/catalogue.mjs',
+  './js/app.mjs', './js/chrono.mjs', './js/mise-a-jour.mjs', './data/catalogue.mjs',
   './data/atlas.mjs', './data/programme.mjs',
   './assets/marque.png', './assets/guide.webp', './assets/icon-180.png',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable.png',
@@ -24,7 +25,22 @@ const SOURCES = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SOURCES)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(SOURCES.map(source => new Request(source, { cache: 'reload' })));
+
+    // Ces versions n’avaient pas de bouton pour demander l’activation.
+    const versionsSansBouton = new Set(['anima-v0.1.0', 'anima-v0.1.1', 'anima-v0.2.0']);
+    if ((await caches.keys()).some(nom => versionsSansBouton.has(nom))) await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'ACTIVER_VERSION') {
+    event.waitUntil(self.skipWaiting());
+  } else if (event.data?.type === 'LIRE_VERSION') {
+    event.ports[0]?.postMessage({ version: VERSION });
+  }
 });
 
 self.addEventListener('activate', event => {

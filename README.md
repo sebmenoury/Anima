@@ -22,6 +22,8 @@ Place les fichiers du projet à la racine d’un dépôt GitHub dédié, sur la 
 
 Une fois la page publiée, ouvre son adresse dans Safari sur l’iPhone. Dans le menu Partager, choisis **Sur l’écran d’accueil**, puis **Ouvrir comme app web** si l’option apparaît. Ouvre l’app une première fois avec une connexion pour mettre les écrans et illustrations en cache. Les usages courants fonctionnent ensuite hors ligne.
 
+Une fois Anima ouverte, le bouton **Mettre à jour** vérifie la version disponible sur GitHub Pages et charge la nouvelle version. Le bouton reste accessible à l’accueil et pendant la navigation. La séance peut se dérouler sans rechargement imposé.
+
 [Documentation GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Guide Safari sur iPhone](https://support.apple.com/fr-fr/guide/iphone/iph42ab2f3a7/ios)
 
 ## Référentiel
@@ -37,7 +39,7 @@ Une fois la page publiée, ouvre son adresse dans Safari sur l’iPhone. Dans le
 
 Une fiche peut apparaître dans plusieurs séances. Les temps détaillés habitent les étapes et la durée totale se calcule automatiquement. L’illustration d’une posture latérale est reflétée à mi-étape quand la fiche prévoit une consigne pour le deuxième côté.
 
-Pour ajouter une fiche, prépare l’image WebP et sa description, crée un identifiant unique dans le catalogue et ajoute l’image à la liste hors ligne du service worker. Mets à jour le nom de cache dans `sw.js` à chaque publication qui change les fichiers. Lorsque le référentiel s’étoffera, la liste du cache pourra être générée depuis le catalogue et seules les illustrations des séances disponibles hors ligne seront préchargées.
+Pour ajouter une fiche, prépare l’image WebP et sa description, crée un identifiant unique dans le catalogue et ajoute l’image à la liste hors ligne du service worker. Donne le même numéro à la version indiquée dans `index.html` et dans `sw.js` à chaque publication qui change les fichiers. Lorsque le référentiel s’étoffera, la liste du cache pourra être générée depuis le catalogue et seules les illustrations des séances disponibles hors ligne seront préchargées.
 
 ## Les sept minutes
 

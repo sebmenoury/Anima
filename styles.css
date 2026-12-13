@@ -311,3 +311,14 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
   .player-image.paire { height: auto; }
   .detail-atlas .detail-body h1 { margin-top: 6px; }
 }
+
+.header-actions { display: grid; justify-items: end; }
+.update-button { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 30px; background: transparent; color: var(--olive-fonce); font-size: .79rem; font-weight: 650; }
+.update-button:hover, .update-button:focus-visible { background: #e9ebdd; }
+.update-button:disabled { opacity: .65; cursor: wait; }
+.update-status { position: fixed; z-index: 6; right: 24px; bottom: 24px; width: min(390px, calc(100vw - 32px)); padding: 13px 15px; border: 1px solid #dbdfcf; border-radius: 14px; background: #eef0e5; color: var(--olive-fonce); box-shadow: 0 5px 15px #3a462122; font-size: .87rem; }
+.update-status:empty { opacity: 0; pointer-events: none; }
+@media (max-width: 800px) {
+  .header-actions .brand-line { display: none; }
+  .update-status { right: 16px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+}
