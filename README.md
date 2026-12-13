@@ -2,7 +2,9 @@
 
 Corps, Souffle, Mouvement, Équilibre
 
-Anima V0.1 propose dix mouvements illustrés et la séance debout **Réveil en douceur**, sans matériel et en sept minutes. Le personnage reprend les traits et l’esprit du guide des maquettes Anima. Les dessins montrent une position repère. Les consignes décrivent le geste à réaliser.
+Anima V0.2 reprend les huit premières planches de sept minutes et conserve **Réveil en douceur**. Pour chaque planche, le mode Découverte alterne 20 secondes de mouvement et 40 secondes de récupération. Le mode Tonique utilise 40 secondes de mouvement et 20 secondes de récupération.
+
+L’atlas reprend les 80 mouvements de référence en huit familles et les complète par des variantes et des mouvements doux. Les 40 mouvements utilisés dans les huit planches disposent d’une illustration en deux temps. Les autres fiches du référentiel donnent les consignes écrites, les zones sollicitées, la respiration, les erreurs courantes et les variantes.
 
 ## Lancer sur ordinateur
 
@@ -24,7 +26,7 @@ Une fois la page publiée, ouvre son adresse dans Safari sur l’iPhone. Dans le
 
 ## Référentiel
 
-`data/catalogue.mjs` contient les disciplines, les fiches et les séances. Les identifiants sont stables et indépendants des intitulés affichés.
+`data/catalogue.mjs` contient les disciplines et les fiches de la séance douce. `data/atlas.mjs` réunit les 80 fiches de référence, les variantes, les familles et les six dimensions. `data/programme.mjs` décrit les huit planches et calcule les phases de mouvement et de récupération. Les identifiants sont stables et indépendants des intitulés affichés.
 
 | Entité | Structure |
 | --- | --- |
@@ -54,7 +56,7 @@ Pour ajouter une fiche, prépare l’image WebP et sa description, crée un iden
 | Version | Objectif |
 | --- | --- |
 | V0.1 | Essayer la séance sur iPhone, vérifier la lisibilité et ajuster les consignes en pratiquant |
-| V0.2 | Élargir le référentiel et créer des séances ciblées pour les thèmes des maquettes, dont posture et dos, souplesse, équilibre et respiration |
+| V0.2 | Reprendre les huit premières planches, ouvrir l’atlas de 80 références et essayer les deux rythmes |
 | V0.3 | Organiser les séances en parcours guidés et essayer un suivi local simple |
 | Au-delà | Structurer l’édition de plusieurs centaines de fiches et gérer les médias hors ligne par séance ou parcours |
 

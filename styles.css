@@ -234,3 +234,80 @@ h3 { font-size: 1.27rem; line-height: 1.16; letter-spacing: -.018em; }
   .navigation a { min-width: 65px; }
   .hero h1 { font-size: 2.37rem; }
 }
+
+.atlas-dimensions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.atlas-dimensions .pill { min-height: 42px; }
+.atlas-filters { gap: 12px; }
+.atlas-filters label { display: grid; gap: 5px; font-size: .79rem; color: var(--doux); }
+.atlas-filters select { max-width: 100%; min-height: 44px; padding: 8px 26px 8px 12px; color: var(--olive-fonce); font: inherit; border: 1px solid var(--bord); background: var(--papier); border-radius: 12px; }
+.card-no-image { min-height: 74px; display: grid; place-items: center; background: #e9ebdd; }
+.card-no-image img { width: 26px; opacity: .8; }
+.card-image.paire, .catalogue-grid .card-image.paire { height: auto; aspect-ratio: 2; }
+.card-image.paire img { object-position: center; }
+.sessions-grid { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+.session-card .card-body h3 { font-size: 1.35rem; }
+.session-card .card-image:not(.paire) { aspect-ratio: 2; }
+
+.detail-atlas.sans-visuel { display: block; max-width: 690px; }
+.detail-image { margin: 0; }
+.detail-image.paire, .session-photo.paire, .player-image.paire { display: flex; flex-direction: column; justify-content: center; }
+.detail-image.paire img, .session-photo.paire img, .player-image.paire img { height: auto; width: 100%; }
+.pair-labels { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 7px 0; background: #f0e5d5; border-top: 1px solid #e1d4c2; color: var(--olive-fonce); text-align: center; font-size: .78rem; font-weight: 650; }
+.pair-labels[hidden] { display: none; }
+.fiche-conseils h2 { font-size: 1.32rem; margin-top: 16px; }
+.fiche-conseils p, .fiche-conseils dd { color: var(--doux); font-size: .92rem; }
+.fiche-conseils h2 + p { margin-top: 5px; }
+.fiche-conseils dl { margin: 6px 0 0; }
+.fiche-conseils dt { color: var(--olive-fonce); margin: 5px 0 1px; font-size: .82rem; font-weight: 720; }
+.fiche-conseils dd { margin: 0 0 5px; }
+.zones-atlas { display: flex; align-items: center; gap: 18px; padding: 12px 14px; background: #f1eee4; border: 1px solid var(--bord); border-radius: 14px; margin-top: 21px; }
+.zones-atlas h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.zone-tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.zone-tags li { font-size: .74rem; background: var(--region, #d7ddc7); color: var(--encre); border-radius: 12px; padding: 3px 8px; }
+.silhouette { position: relative; flex: 0 0 62px; height: 97px; }
+.silhouette::before { content: ''; position: absolute; width: 15px; height: 16px; top: 0; left: 24px; border-radius: 48%; background: #d7d1c5; }
+.zone, .zone::before, .zone::after { position: absolute; display: block; border-radius: 6px; background: var(--teinte, #d7d1c5); }
+.zone-active { --teinte: var(--region); }
+.region-tete, .zone-tete { --region: #c7c69d; }
+.region-epaules, .zone-epaules { --region: #d3b893; }
+.region-bras, .zone-bras { --region: #dfc7a2; }
+.region-torse, .zone-torse { --region: #c8d3b3; }
+.region-centre, .zone-centre { --region: #c2cda1; }
+.region-bassin, .zone-bassin { --region: #d9b6a2; }
+.region-cuisses, .zone-cuisses { --region: #d8caa5; }
+.region-pieds, .zone-pieds { --region: #aabb9a; }
+.zone-tete { width: 9px; height: 10px; left: 27px; top: 13px; z-index: 1; }
+.zone-epaules { width: 33px; height: 10px; left: 15px; top: 21px; }
+.zone-bras, .zone-cuisses, .zone-pieds { position: static; }
+.zone-bras::before, .zone-bras::after, .zone-cuisses::before, .zone-cuisses::after, .zone-pieds::before, .zone-pieds::after { content: ''; }
+.zone-bras::before, .zone-bras::after { width: 8px; height: 29px; top: 26px; }
+.zone-bras::before { left: 12px; transform: rotate(12deg); }
+.zone-bras::after { right: 11px; transform: rotate(-12deg); }
+.zone-torse { width: 23px; height: 15px; left: 20px; top: 25px; }
+.zone-centre { width: 20px; height: 16px; left: 22px; top: 37px; }
+.zone-bassin { width: 25px; height: 13px; left: 19px; top: 49px; }
+.zone-cuisses::before, .zone-cuisses::after { width: 11px; height: 19px; top: 60px; }
+.zone-cuisses::before { left: 19px; }
+.zone-cuisses::after { left: 33px; }
+.zone-pieds::before, .zone-pieds::after { width: 9px; height: 19px; top: 78px; }
+.zone-pieds::before { left: 20px; }
+.zone-pieds::after { left: 34px; }
+
+.choix-rythme { display: grid; gap: 7px; min-width: 0; margin: 19px 0 0; padding: 0; border: 0; }
+.choix-rythme legend { margin-bottom: 6px; font-size: .88rem; font-weight: 720; color: var(--olive-fonce); }
+.carte-rythme { display: flex; align-items: center; gap: 10px; border: 1px solid var(--bord); border-radius: 13px; background: var(--papier); padding: 8px 12px; cursor: pointer; }
+.carte-rythme:has(input:checked) { border-color: #9da788; background: #edf0e3; }
+.carte-rythme input { margin: 0; accent-color: var(--olive); }
+.carte-rythme span { display: grid; }
+.carte-rythme strong { font-size: .89rem; color: var(--olive-fonce); }
+.carte-rythme small { color: var(--doux); font-size: .74rem; }
+
+@media (max-width: 540px) {
+  .sessions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .session-card .card-body h3 { font-size: 1.14rem; }
+  .atlas-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .atlas-filters label { min-width: 0; }
+  .detail-image.paire, .session-photo.paire { aspect-ratio: auto; }
+  .player-image.paire { height: auto; }
+  .detail-atlas .detail-body h1 { margin-top: 6px; }
+}
