@@ -25,7 +25,7 @@ export const mouvements = [
     resume: 'Retrouver un souffle tranquille.',
     consigne: 'Pose les mains sur le ventre. Laisse le souffle aller et venir à son rythme.',
     etapes: [
-      'Place les pieds à la largeur du bassin et relâche les épaules.',
+      'Place les pieds à la largeur du bassin. Relâche les épaules, le menton légèrement rentré.',
       'Pose les mains sur le ventre sans appuyer. Observe leur léger mouvement.',
       'Laisse l’air entrer et sortir, sans chercher à remplir davantage les poumons.',
     ],
@@ -65,7 +65,7 @@ export const mouvements = [
     etapes: [
       'Place les mains devant toi, les coudes souples.',
       'À l’inspiration, ouvre les bras jusqu’à une hauteur confortable.',
-      'À l’expiration, ramène les mains devant toi. Laisse le bassin tranquille.',
+      'À l’expiration, ramène les mains devant toi. Garde le bassin stable et la tête dans l’axe.',
     ],
   },
   {
@@ -84,7 +84,7 @@ export const mouvements = [
     inversion: 'Lève le bras gauche et incline-toi légèrement vers la droite. Reviens au centre.',
     etapes: [
       'Ouvre les pieds à la largeur du bassin. Place une main sur la hanche.',
-      'Lève l’autre bras et incline doucement le buste du côté de la main sur la hanche.',
+      'Lève l’autre bras et incline le buste. Laisse la tête suivre l’axe du buste.',
       'Reviens au centre entre les répétitions. Refais le geste de l’autre côté.',
     ],
   },
@@ -119,10 +119,10 @@ export const mouvements = [
     image: '06',
     alt: 'Le guide soulève les deux mains au-dessus de la tête, paumes vers le haut et coudes souples.',
     resume: 'Lever et redescendre les mains avec le souffle.',
-    consigne: 'Inspire en levant les mains à une hauteur confortable. Expire en les redescendant.',
+    consigne: 'Inspire en levant les mains, le regard devant toi. Expire en les redescendant.',
     etapes: [
       'Pars avec les mains devant le ventre et les genoux souples.',
-      'Inspire et lève les mains paumes vers le haut, aussi loin que tes épaules le permettent.',
+      'Inspire et lève les mains paumes vers le haut, le regard devant toi et le menton légèrement rentré.',
       'Expire et laisse les bras redescendre sur les côtés.',
     ],
   },

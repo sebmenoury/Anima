@@ -1,4 +1,4 @@
-const CACHE = 'anima-v0.1.0';
+const CACHE = 'anima-v0.1.1';
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/app.mjs', './js/chrono.mjs', './data/catalogue.mjs',
@@ -9,7 +9,7 @@ const SOURCES = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SOURCES)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SOURCES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
