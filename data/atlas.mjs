@@ -135,6 +135,13 @@ const legendesIllustrations = {
   'rotation-bassin': ['Bassin à gauche', 'Bassin à droite'],
   'essuie-glaces': ['Genoux au centre', 'Genoux sur le côté'],
   'cercles-epaules': ['Épaules hautes', 'Épaules basses'],
+  'chaise-montagne': ['Mains sur les cuisses', 'Paumes jointes'],
+  'chaise-salut': ['Bras relâchés', 'Bras levés'],
+  'chaise-chat-vache': ['Dos rond', 'Poitrine ouverte'],
+  'chaise-inclinaison': ['Buste droit', 'Buste incliné'],
+  'chaise-torsion': ['Face à l’avant', 'Buste tourné'],
+  'chaise-flexion': ['Assis droit', 'Buste incliné'],
+  'chaise-souffle': ['Inspiration', 'Expiration'],
 };
 
 const niveaux = { accessible: 'Accessible', intermediaire: 'Intermédiaire', avance: 'Avancé' };
@@ -149,6 +156,16 @@ const variantes = [
   ['jambes', 'fente-statique|Fente statique|Split squat|cuisses, fessiers|accessible|debout||Place un pied en avant et un pied en arrière, chacun sur sa ligne.|Fléchis les deux genoux pour descendre le bassin, puis remonte sans déplacer les pieds.|Inspire en descendant, expire en remontant.|Placer les pieds sur la même ligne.|Réduis la flexion ou garde un doigt près du mur.|Ralentis la descente.'],
   ['gainage', 'planche-genoux|Planche sur les genoux|Kneeling forearm plank|abdominaux, épaules|accessible|au sol||Avant-bras au sol, coudes sous les épaules, genoux en appui.|Avance légèrement le buste pour aligner épaules, hanches et genoux.|Respire naturellement.|Laisser tomber le bassin ou lever le menton.|Tiens par petites durées.|Essaie quelques secondes sur les pieds si l’alignement reste stable.'],
   ['jambes', 'demi-squat|Demi-squat|Half squat|cuisses, fessiers|accessible|debout||Pieds stables sous les épaules, bras relâchés.|Recule les hanches et plie légèrement les genoux, puis remonte.|Inspire en descendant, expire en remontant.|Décoller les talons.|Descends moins bas, doigts près d’un appui fixe.|Augmente graduellement l’amplitude.'],
+];
+
+const yogaSurChaise = [
+  ['posture', 'chaise-montagne|Montagne assise|Seated mountain pose|posture, appuis|accessible|assis|Chaise stable sans roulettes|Assieds-toi sur une chaise stable, les deux pieds à plat sous les genoux et les mains sur les cuisses.|Joins les paumes devant la poitrine et grandis-toi, menton légèrement rentré et épaules souples.|Prends quelques respirations calmes.|Lever le menton ou raidir les épaules.|Laisse les mains posées sur les cuisses.|Relâche un peu plus les épaules à chaque expiration.'],
+  ['mobilite', 'chaise-salut|Salut vers le haut assis|Seated upward salute|épaules, cage thoracique|accessible|assis|Chaise stable sans roulettes|Assieds-toi droit, pieds ancrés et bras relâchés de chaque côté.|Lève les deux bras jusqu’à une hauteur confortable, paumes face à face, puis redescends doucement. Garde le regard devant toi.|Inspire en levant les bras, expire en les redescendant.|Cambrer ou relever le menton pour aller plus haut.|Lève les bras à mi-hauteur, coudes souples.|Marque une respiration en haut à l’amplitude confortable.'],
+  ['mobilite', 'chaise-chat-vache|Chat-vache assis|Seated cat–cow|dos, cage thoracique|accessible|assis|Chaise stable sans roulettes|Pieds à plat et mains sur les genoux, arrondis doucement le dos en expirant, menton légèrement rentré.|En inspirant, redresse-toi et ouvre doucement la poitrine, nuque longue. Alterne lentement les deux positions.|Expire dans le dos rond, inspire à l’ouverture.|Rejeter la tête en arrière quand la poitrine s’ouvre.|Réduis le geste à un léger mouvement du bassin et du haut du dos.|Fais durer chaque phase le temps d’un souffle confortable.'],
+  ['mobilite', 'chaise-inclinaison|Inclinaison latérale assise|Seated side bend|flancs, épaules|accessible|assis|Chaise stable sans roulettes|Pieds à plat, pose une main sur le siège et lève l’autre bras, coude souple.|Incline le buste vers la main d’appui en allongeant le bras levé. Reviens au centre et alterne les côtés.|Inspire pour te grandir, expire pendant l’inclinaison.|Décoller une hanche ou tourner la poitrine vers le sol.|Pose la main libre à la taille et penche-toi de quelques degrés.|Reste le temps d’un souffle avant de revenir au centre.'],
+  ['mobilite', 'chaise-torsion|Torsion assise sur chaise|Seated spinal twist|haut du dos, cage thoracique|accessible|assis|Chaise stable sans roulettes|Assieds-toi droit, pieds ancrés et bassin face à l’avant. Croise les bras en posant les mains sur les épaules opposées.|Tourne doucement la poitrine d’un côté en gardant le bassin et les genoux face à l’avant. Reviens au centre et alterne.|Inspire pour t’allonger, expire en tournant.|Entraîner le bassin et les genoux dans la rotation.|Garde les deux mains sur les cuisses et tourne de quelques degrés.|Marque une respiration à l’amplitude confortable de chaque côté.'],
+  ['mobilite', 'chaise-flexion|Flexion avant assise|Seated forward bend|dos, hanches|accessible|assis|Chaise stable sans roulettes|Assieds-toi avec les pieds un peu écartés, bien à plat, et pose les mains sur les cuisses.|Incline doucement le buste depuis les hanches, pose les avant-bras sur les cuisses et garde la nuque dans l’axe. Redresse-toi lentement.|Expire en t’inclinant, inspire en revenant.|Forcer la descente ou se relever d’un coup.|Garde les mains sur les cuisses et incline-toi de quelques degrés.|Fais une ou deux respirations en appui avant de te redresser.'],
+  ['souffle', 'chaise-souffle|Respiration sur chaise|Seated breath awareness|côtes, abdomen, relâchement|accessible|assis|Chaise stable sans roulettes|Assieds-toi confortablement. Pose une main sur les côtes basses et l’autre sur le ventre.|Observe le léger mouvement sous les mains à l’inspiration, puis laisse le souffle ressortir librement, épaules détendues.|Respire à ton rythme, sans retenir l’air.|Forcer de grandes inspirations ou monter les épaules.|Pose les deux mains sur les cuisses et observe ton souffle.|Laisse l’expiration s’allonger un peu si c’est confortable.'],
 ];
 
 function construire(famille, ligne, index) {
@@ -172,4 +189,7 @@ export const mouvementsAtlas = [
   ...reference,
   ...variantes.map(([famille, ligne]) => construire(famille, ligne)),
   ...mouvementsComplementaires.map(mouvement => ({ ...mouvement, paire: mouvement.id })),
+  ...yogaSurChaise.map(([dimension, ligne]) => ({
+    ...construire('yoga', ligne), discipline: 'yoga-chaise', dimension,
+  })),
 ];

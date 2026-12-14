@@ -2,9 +2,9 @@
 
 Corps, Souffle, Mouvement, Équilibre
 
-Anima propose huit séances issues des planches d’origine. Pour ces séances, les durées des mouvements et des récupérations se règlent en secondes. Par défaut, sept mouvements de 60 secondes et six récupérations de 3 secondes donnent une séance de 7 min 18 s. Le dernier réglage valide et les mouvements choisis pour chaque séance sont mémorisés sur l’appareil.
+Anima propose huit séances issues des planches d’origine et une séance de yoga sur chaise. Les durées des mouvements et des récupérations se règlent en secondes. Par défaut, sept mouvements de 60 secondes et six récupérations de 3 secondes donnent une séance de 7 min 18 s. Le dernier réglage valide et les mouvements choisis pour chaque séance sont mémorisés sur l’appareil.
 
-L’atlas reprend les 80 mouvements de référence en huit familles et les complète par des variantes et des mouvements doux. Les 86 fiches disposent chacune de deux repères visuels. Les 80 fiches du référentiel donnent aussi les consignes écrites, les zones sollicitées, la respiration, les erreurs courantes et les variantes.
+L’atlas reprend les 80 mouvements de référence et les complète par des variantes, des mouvements doux et sept postures de yoga sur chaise. Les 93 fiches disposent chacune de deux repères visuels. Le filtre **Discipline → Yoga sur chaise** retrouve les sept nouvelles fiches. [Yoga sur chaise de Johns Hopkins Medicine](https://www.hopkinsmedicine.org/-/media/office-of-well-being/chair_yoga_2019.pdf) · [Guide des exercices assis du NHS](https://www.nhs.uk/live-well/exercise/sitting-exercises/)
 
 ## Lancer sur ordinateur
 
@@ -28,11 +28,11 @@ Une fois Anima ouverte, le bouton **Mettre à jour** vérifie la version disponi
 
 ## Référentiel
 
-`data/catalogue.mjs` contient les disciplines et les deux fiches complémentaires illustrées. `data/atlas.mjs` réunit les 80 fiches de référence, les variantes, les familles et les six dimensions. `data/programme.mjs` décrit les huit planches et calcule les phases de mouvement et de récupération. Les identifiants sont stables et indépendants des intitulés affichés.
+`data/catalogue.mjs` contient les disciplines et deux fiches complémentaires illustrées. `data/atlas.mjs` réunit les fiches de référence, les variantes, le yoga sur chaise, les familles et les six dimensions. `data/programme.mjs` décrit les séances et calcule les phases de mouvement et de récupération. Les identifiants sont stables et indépendants des intitulés affichés.
 
 | Entité | Structure |
 | --- | --- |
-| Discipline | Code et libellé parmi respiration, mobilité, yoga, Qi Gong, tai-chi, Pilates et callisthénie |
+| Discipline | Code et libellé parmi respiration, mobilité, yoga, yoga sur chaise, Qi Gong, tai-chi, Pilates et callisthénie |
 | Mouvement | Identifiant, nom, discipline, zones, niveau, position, matériel, latéralité, visuel avec description, résumé, consigne courte et étapes |
 | Séance | Identifiant, nom, résumé, position, matériel et liste d’étapes ordonnée |
 | Étape | Identifiant de mouvement, durée en secondes et éventuel instant de changement de côté |

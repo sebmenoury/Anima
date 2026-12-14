@@ -217,6 +217,12 @@ function normaliser(texte) {
   return texte.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim();
 }
 
+function texteMouvement(mouvement) {
+  return normaliser([
+    mouvement.nom, mouvement.autreNom, mouvement.resume, disciplines[mouvement.discipline], ...mouvement.zones,
+  ].join(' '));
+}
+
 function filtrerMouvements() {
   const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
   return mouvements.filter(mouvement => {
@@ -225,9 +231,7 @@ function filtrerMouvements() {
       (familleChoisie === 'toutes' || familleChoisie === mouvement.famille) &&
       (dimensionChoisie === 'toutes' || dimensionChoisie === mouvement.dimension ||
         (dimensionChoisie === 'souffle' && mouvement.discipline === 'respiration'));
-    const texte = normaliser([
-      mouvement.nom, mouvement.autreNom, mouvement.resume, disciplines[mouvement.discipline], ...mouvement.zones,
-    ].join(' '));
+    const texte = texteMouvement(mouvement);
     return correspondance && mots.every(mot => texte.includes(mot));
   });
 }
@@ -468,7 +472,7 @@ function vueSeance() {
   function afficherChoix() {
     const mots = normaliser(rechercheChoix.value).split(/\s+/).filter(Boolean);
     const choix = mouvements.filter(ficheEtape => {
-      const texte = normaliser([ficheEtape.nom, ficheEtape.autreNom, ...ficheEtape.zones].join(' '));
+      const texte = texteMouvement(ficheEtape);
       return mots.every(mot => texte.includes(mot));
     });
     resultatsChoix.innerHTML = choix.length ? choix.map(ficheEtape =>

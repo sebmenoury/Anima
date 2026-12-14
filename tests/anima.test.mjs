@@ -12,11 +12,11 @@ async function cheminsHorsLigne() {
   return runInNewContext(script + '\nSOURCES', { self: { addEventListener() {} } });
 }
 
-test('les 86 fiches illustrées et les icônes sont disponibles hors ligne', async () => {
+test('les 93 fiches illustrées et les icônes sont disponibles hors ligne', async () => {
   const { mouvementsAtlas } = await import('../data/atlas.mjs');
   const manifeste = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
   const cache = await cheminsHorsLigne();
-  assert.equal(mouvementsAtlas.length, 86);
+  assert.equal(mouvementsAtlas.length, 93);
   for (const mouvement of mouvementsAtlas) {
     assert.equal(mouvement.paire, mouvement.id);
     assert.ok(cache.includes('./assets/atlas/' + mouvement.paire + '.webp'), mouvement.id);
@@ -79,12 +79,12 @@ test('les 80 références conservent leurs numéros et leurs huit familles', asy
   }
 });
 
-test('les huit planches contiennent chacune sept mouvements illustrés et durent 438 secondes par défaut', async () => {
+test('les neuf séances contiennent chacune sept mouvements illustrés et durent 438 secondes par défaut', async () => {
   const { mouvementsAtlas } = await import('../data/atlas.mjs');
   const listeCache = await cheminsHorsLigne();
   const parId = new Map(mouvementsAtlas.map(m => [m.id, m]));
   const vues = new Set();
-  assert.equal(programmes.length, 8);
+  assert.equal(programmes.length, 9);
   assert.ok(!parId.has('souffle-debout') && !parId.has('soulever-ciel'));
   for (const planche of programmes) {
     assert.equal(planche.sequence.length, 7);
@@ -105,7 +105,7 @@ test('les huit planches contiennent chacune sept mouvements illustrés et durent
       planche.sequence.map(etape => etape.mouvementId));
     assert.equal(sequence.at(-1).phase, 'effort');
   }
-  assert.equal(vues.size, 45);
+  assert.equal(vues.size, 52);
 });
 
 

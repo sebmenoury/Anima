@@ -1,4 +1,4 @@
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 const CACHE = 'anima-v' + VERSION;
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
@@ -9,7 +9,9 @@ const SOURCES = [
   ...[
     'ancrage-debout', 'ange-inverse', 'ange-mur', 'arbre',
     'bascule-t', 'bird-dog', 'burpee', 'burpee-sans-saut',
-    'cercles-bras', 'cercles-epaules', 'chaise-mur', 'chat-vache',
+    'cercles-bras', 'cercles-epaules',
+    'chaise-chat-vache', 'chaise-flexion', 'chaise-inclinaison', 'chaise-montagne',
+    'chaise-mur', 'chaise-salut', 'chaise-souffle', 'chaise-torsion', 'chat-vache',
     'chien-tete-en-bas', 'cobra', 'coude-genou', 'crunch',
     'crunch-velo', 'dead-bug', 'demi-squat', 'derouler-dos',
     'dips-chaise', 'elevation-y', 'enfant', 'equilibre-genou-leve',

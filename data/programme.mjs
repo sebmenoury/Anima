@@ -10,6 +10,9 @@ const planches = [
   ['reveil-tonique','Réveil tonique','Un réveil complet qui alterne debout et au sol.','force','Mixte',[
     'montees-genoux','squat','fente-arriere','pompes-inclinees','mountain-climber','planche','pont-fessier',
   ]],
+  ['yoga-chaise','Yoga sur chaise','Des mouvements de mobilité et de respiration, tous en position assise.','souffle','Assis',[
+    'chaise-montagne','chaise-salut','chaise-chat-vache','chaise-inclinaison','chaise-torsion','chaise-flexion','chaise-souffle',
+  ]],
   ['cardio-doux','Cardio doux','Un travail continu sans saut, avec un passage au sol.','cardio','Mixte',[
     'step-jack','talons-fesses','squat-pulse','planche-jacks','fente-avant','coude-genou','mountain-climber',
   ]],
