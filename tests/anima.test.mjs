@@ -1,20 +1,30 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { disciplines, mouvementsComplementaires } from '../data/catalogue.mjs';
+import { runInNewContext } from 'node:vm';
 import { preparerSequence, programmes } from '../data/programme.mjs';
 import { creerChrono, formatTemps } from '../js/chrono.mjs';
 
 const sequence = preparerSequence(programmes[0]);
 
-test('les fiches complémentaires et les icônes de l’application disposent de leurs images', async () => {
+async function cheminsHorsLigne() {
+  const script = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+  return runInNewContext(script + '\nSOURCES', { self: { addEventListener() {} } });
+}
+
+test('les 86 fiches illustrées et les icônes sont disponibles hors ligne', async () => {
+  const { mouvementsAtlas } = await import('../data/atlas.mjs');
   const manifeste = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
-  const images = mouvementsComplementaires.map(({ image, discipline }) => {
-    assert.ok(disciplines[discipline]);
-    return './assets/mouvements/' + image + '.webp';
-  });
-  const chemins = [...images, ...manifeste.icons.map(({ src }) => src), './assets/icon-180.png', './assets/guide.webp'];
-  for (const chemin of chemins) assert.ok((await readFile(new URL('../' + chemin.slice(2), import.meta.url))).length > 0);
+  const cache = await cheminsHorsLigne();
+  assert.equal(mouvementsAtlas.length, 86);
+  for (const mouvement of mouvementsAtlas) {
+    assert.equal(mouvement.paire, mouvement.id);
+    assert.ok(cache.includes('./assets/atlas/' + mouvement.paire + '.webp'), mouvement.id);
+  }
+  for (const { src } of manifeste.icons) assert.ok(cache.includes(src), src);
+  for (const chemin of cache.filter(chemin => chemin !== './')) {
+    assert.ok((await readFile(new URL('../' + chemin.slice(2), import.meta.url))).length > 0, chemin);
+  }
   assert.equal(manifeste.start_url, './');
   assert.equal(manifeste.scope, './');
 });
@@ -71,9 +81,7 @@ test('les 80 références conservent leurs numéros et leurs huit familles', asy
 
 test('les huit planches contiennent chacune sept mouvements illustrés et durent 298 secondes par défaut', async () => {
   const { mouvementsAtlas } = await import('../data/atlas.mjs');
-  const { runInNewContext } = await import('node:vm');
-  const cache = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  const listeCache = runInNewContext(cache + '\nSOURCES', { self: { addEventListener() {} } });
+  const listeCache = await cheminsHorsLigne();
   const parId = new Map(mouvementsAtlas.map(m => [m.id, m]));
   const vues = new Set();
   assert.equal(programmes.length, 8);

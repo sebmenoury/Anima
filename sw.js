@@ -1,4 +1,4 @@
-const VERSION = '0.2.2';
+const VERSION = '0.2.3';
 const CACHE = 'anima-v' + VERSION;
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
@@ -7,20 +7,30 @@ const SOURCES = [
   './assets/marque.png', './assets/guide.webp', './assets/icon-180.png',
   './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable.png',
   ...[
-    'bird-dog', 'chaise-mur', 'chat-vache', 'chien-tete-en-bas',
-    'coude-genou', 'crunch-velo', 'dead-bug', 'demi-squat',
-    'dips-chaise', 'equilibre-genou-leve', 'equilibre-genou-leve-miroir', 'fente-arriere',
-    'fente-arriere-miroir', 'fente-avant', 'fente-croisee', 'fente-etiree',
-    'fente-etiree-miroir', 'fente-statique', 'fente-statique-miroir', 'good-morning',
-    'main-pied', 'marche-dynamique', 'montee-pointes', 'montees-genoux',
-    'mountain-climber', 'planche', 'planche-genoux', 'planche-jacks',
-    'planche-laterale', 'planche-laterale-miroir', 'planche-toucher', 'pompes-genoux',
-    'pompes-inclinees', 'pompes-murales', 'pont-fessier', 'rotation-thoracique',
-    'russian-twist', 'squat', 'squat-pointes', 'squat-profond',
-    'squat-pulse', 'squat-sumo', 'step-jack', 'superman',
-    'talons-fesses',
+    'ancrage-debout', 'ange-inverse', 'ange-mur', 'arbre',
+    'bascule-t', 'bird-dog', 'burpee', 'burpee-sans-saut',
+    'cercles-bras', 'cercles-epaules', 'chaise-mur', 'chat-vache',
+    'chien-tete-en-bas', 'cobra', 'coude-genou', 'crunch',
+    'crunch-velo', 'dead-bug', 'demi-squat', 'derouler-dos',
+    'dips-chaise', 'elevation-y', 'enfant', 'equilibre-genou-leve',
+    'equilibre-genou-leve-miroir', 'equilibre-jambe', 'equilibre-rotation', 'essuie-glaces',
+    'extension-dos', 'fente-arriere', 'fente-arriere-miroir', 'fente-avant',
+    'fente-croisee', 'fente-etiree', 'fente-etiree-miroir', 'fente-laterale',
+    'fente-statique', 'fente-statique-miroir', 'flexion-avant', 'good-morning',
+    'guerrier-i', 'guerrier-ii', 'hanches-90-90', 'hollow',
+    'jumping-jack', 'main-pied', 'marche-crabe', 'marche-dynamique',
+    'marche-ours', 'marche-talon-pointe', 'montee-pointes', 'montees-genoux',
+    'mountain-climber', 'papillon', 'patineur', 'pike-push-up',
+    'planche', 'planche-genoux', 'planche-inversee', 'planche-jacks',
+    'planche-laterale', 'planche-laterale-miroir', 'planche-toucher', 'pompes-classiques',
+    'pompes-diamant', 'pompes-genoux', 'pompes-inclinees', 'pompes-larges',
+    'pompes-murales', 'pont-fessier', 'pont-une-jambe', 'releve-jambes',
+    'retraction-menton', 'retraction-omoplates', 'rotation-bassin', 'rotation-buste',
+    'rotation-chevilles', 'rotation-thoracique', 'russian-twist', 'savasana',
+    'shadow-boxing', 'sphinx', 'squat', 'squat-pointes',
+    'squat-profond', 'squat-pulse', 'squat-sumo', 'step-jack',
+    'superman', 'talons-fesses', 'triangle',
   ].map(image => './assets/atlas/' + image + '.webp'),
-  './assets/mouvements/05.webp', './assets/mouvements/09.webp',
 ];
 
 self.addEventListener('install', event => {

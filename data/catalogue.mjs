@@ -18,8 +18,6 @@ export const mouvementsComplementaires = [
     position: 'Debout',
     materiel: [],
     lateralite: 'alternee',
-    image: '05',
-    alt: 'Les pieds ancrés, le guide tourne légèrement le buste, les avant-bras devant lui.',
     resume: 'Tourner doucement le haut du corps.',
     consigne: 'Tourne légèrement le buste, reviens au centre, puis alterne les côtés.',
     etapes: [
@@ -37,8 +35,6 @@ export const mouvementsComplementaires = [
     position: 'Debout',
     materiel: ['Mur'],
     lateralite: 'aucune',
-    image: '09',
-    alt: 'Le guide arrondit légèrement le haut du dos, les bras relâchés et le bassin soutenu par un mur.',
     resume: 'Mobiliser doucement la nuque et le haut du dos.',
     consigne: 'Dos au mur, laisse la tête et le haut du dos s’arrondir un peu, puis remonte doucement.',
     etapes: [

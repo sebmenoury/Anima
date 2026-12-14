@@ -276,10 +276,17 @@ function carteZones(mouvement) {
   </div>`;
 }
 
+const legendesParDefaut = ['Départ', 'Arrivée'];
+
+function legendesVisuel(mouvement) {
+  return mouvement.legendes || legendesParDefaut;
+}
+
 function visuelFiche(mouvement) {
   if (!srcMouvement(mouvement)) return '';
+  const [premiere, seconde] = legendesVisuel(mouvement);
   return `<figure class="detail-image ${mouvement.paire ? 'paire' : ''}">${img(mouvement)}
-    ${mouvement.paire ? '<figcaption class="pair-labels"><span>Départ</span><span>Arrivée</span></figcaption>' : ''}
+    ${mouvement.paire ? `<figcaption class="pair-labels"><span>${echapper(premiere)}</span><span>${echapper(seconde)}</span></figcaption>` : ''}
   </figure>`;
 }
 
@@ -393,7 +400,7 @@ function dessinerPratique() {
     <section class="practice">
       <a class="back" href="#seance/${seance.id}"><span aria-hidden="true">←</span> La séance</a>
       <div class="player">
-        <div class="player-image"><img id="image-active" alt=""><p id="phases-actives" class="pair-labels" hidden><span>Départ</span><span>Arrivée</span></p></div>
+        <div class="player-image"><img id="image-active" alt=""><p id="phases-actives" class="pair-labels" hidden><span id="premiere-phase"></span><span id="seconde-phase"></span></p></div>
         <div class="player-content">
           <div class="player-top">
             <p class="eyebrow" id="etape-active"></p>
@@ -417,7 +424,7 @@ function dessinerPratique() {
     </section>`;
   vueChrono = Object.fromEntries([
     'image-active', 'etape-active', 'temps-total', 'progression', 'mouvement-actif',
-    'consigne-active', 'compteur', 'precedent', 'lecture', 'suivant', 'mouvement-suivant', 'phases-actives', 'variante-active',
+    'consigne-active', 'compteur', 'precedent', 'lecture', 'suivant', 'mouvement-suivant', 'phases-actives', 'premiere-phase', 'seconde-phase', 'variante-active',
   ].map(id => [id, document.getElementById(id)]));
   vueChrono.precedent.addEventListener('click', () => afficherChrono(chrono.precedent()));
   vueChrono.suivant.addEventListener('click', () => afficherChrono(chrono.suivant()));
@@ -453,6 +460,9 @@ function afficherChrono(etat) {
   if (visuel.getAttribute('src') !== image) {
     visuel.src = image;
     visuel.alt = imageMouvement.paire ? imageMouvement.nom + ' en deux positions' : imageMouvement.alt;
+    const [premiere, seconde] = legendesVisuel(imageMouvement);
+    ecrire(vueChrono['premiere-phase'], premiere);
+    ecrire(vueChrono['seconde-phase'], seconde);
   }
   visuel.parentElement.classList.toggle('paire', Boolean(imageMouvement.paire));
   vueChrono['phases-actives'].hidden = !imageMouvement.paire;
