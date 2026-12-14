@@ -108,6 +108,17 @@ test('les neuf séances contiennent chacune sept mouvements illustrés et durent
   assert.equal(vues.size, 52);
 });
 
+test('Chaise tonique regroupe les sept exercices actifs avec chaise', async () => {
+  const { mouvementsAtlas } = await import('../data/atlas.mjs');
+  const seance = programmes.find(seance => seance.id === 'chaise-tonique');
+  const exercices = mouvementsAtlas.filter(mouvement => mouvement.discipline === 'chaise-tonique');
+  assert.equal(exercices.length, 7);
+  assert.deepEqual(new Set(seance.sequence.map(etape => etape.mouvementId)), new Set(exercices.map(mouvement => mouvement.id)));
+  assert.ok(exercices.every(mouvement => mouvement.materiel.includes('Chaise stable sans roulettes')));
+  assert.ok(exercices.some(mouvement => mouvement.position === 'Assis'));
+  assert.ok(exercices.some(mouvement => mouvement.position === 'Debout'));
+  assert.ok(!programmes.some(seance => seance.id === 'yoga-chaise'));
+});
 
 test('les durées personnalisées s’appliquent à chaque mouvement et seulement entre les mouvements', async () => {
   const { cadenceValide } = await import('../data/programme.mjs');

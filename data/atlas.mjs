@@ -135,13 +135,13 @@ const legendesIllustrations = {
   'rotation-bassin': ['Bassin à gauche', 'Bassin à droite'],
   'essuie-glaces': ['Genoux au centre', 'Genoux sur le côté'],
   'cercles-epaules': ['Épaules hautes', 'Épaules basses'],
-  'chaise-montagne': ['Mains sur les cuisses', 'Paumes jointes'],
-  'chaise-salut': ['Bras relâchés', 'Bras levés'],
-  'chaise-chat-vache': ['Dos rond', 'Poitrine ouverte'],
-  'chaise-inclinaison': ['Buste droit', 'Buste incliné'],
-  'chaise-torsion': ['Face à l’avant', 'Buste tourné'],
-  'chaise-flexion': ['Assis droit', 'Buste incliné'],
-  'chaise-souffle': ['Inspiration', 'Expiration'],
+  'chaise-genoux-hauts': ['Deux pieds au sol', 'Genou levé'],
+  'chaise-pointes-arriere': ['Pieds sous les hanches', 'Pointe au sol derrière'],
+  'chaise-touche-talon': ['Pied au sol', 'Main vers le talon'],
+  'chaise-assis-debout': ['Assis en avant du siège', 'Debout'],
+  'chaise-fente-arriere': ['Debout', 'Genoux fléchis'],
+  'chaise-step-jack': ['Pieds au centre', 'Pas de côté'],
+  'chaise-coude-genou': ['Pieds au sol', 'Coude et genou opposés'],
 };
 
 const niveaux = { accessible: 'Accessible', intermediaire: 'Intermédiaire', avance: 'Avancé' };
@@ -158,14 +158,14 @@ const variantes = [
   ['jambes', 'demi-squat|Demi-squat|Half squat|cuisses, fessiers|accessible|debout||Pieds stables sous les épaules, bras relâchés.|Recule les hanches et plie légèrement les genoux, puis remonte.|Inspire en descendant, expire en remontant.|Décoller les talons.|Descends moins bas, doigts près d’un appui fixe.|Augmente graduellement l’amplitude.'],
 ];
 
-const yogaSurChaise = [
-  ['posture', 'chaise-montagne|Montagne assise|Seated mountain pose|posture, appuis|accessible|assis|Chaise stable sans roulettes|Assieds-toi sur une chaise stable, les deux pieds à plat sous les genoux et les mains sur les cuisses.|Joins les paumes devant la poitrine et grandis-toi, menton légèrement rentré et épaules souples.|Prends quelques respirations calmes.|Lever le menton ou raidir les épaules.|Laisse les mains posées sur les cuisses.|Relâche un peu plus les épaules à chaque expiration.'],
-  ['mobilite', 'chaise-salut|Salut vers le haut assis|Seated upward salute|épaules, cage thoracique|accessible|assis|Chaise stable sans roulettes|Assieds-toi droit, pieds ancrés et bras relâchés de chaque côté.|Lève les deux bras jusqu’à une hauteur confortable, paumes face à face, puis redescends doucement. Garde le regard devant toi.|Inspire en levant les bras, expire en les redescendant.|Cambrer ou relever le menton pour aller plus haut.|Lève les bras à mi-hauteur, coudes souples.|Marque une respiration en haut à l’amplitude confortable.'],
-  ['mobilite', 'chaise-chat-vache|Chat-vache assis|Seated cat–cow|dos, cage thoracique|accessible|assis|Chaise stable sans roulettes|Pieds à plat et mains sur les genoux, arrondis doucement le dos en expirant, menton légèrement rentré.|En inspirant, redresse-toi et ouvre doucement la poitrine, nuque longue. Alterne lentement les deux positions.|Expire dans le dos rond, inspire à l’ouverture.|Rejeter la tête en arrière quand la poitrine s’ouvre.|Réduis le geste à un léger mouvement du bassin et du haut du dos.|Fais durer chaque phase le temps d’un souffle confortable.'],
-  ['mobilite', 'chaise-inclinaison|Inclinaison latérale assise|Seated side bend|flancs, épaules|accessible|assis|Chaise stable sans roulettes|Pieds à plat, pose une main sur le siège et lève l’autre bras, coude souple.|Incline le buste vers la main d’appui en allongeant le bras levé. Reviens au centre et alterne les côtés.|Inspire pour te grandir, expire pendant l’inclinaison.|Décoller une hanche ou tourner la poitrine vers le sol.|Pose la main libre à la taille et penche-toi de quelques degrés.|Reste le temps d’un souffle avant de revenir au centre.'],
-  ['mobilite', 'chaise-torsion|Torsion assise sur chaise|Seated spinal twist|haut du dos, cage thoracique|accessible|assis|Chaise stable sans roulettes|Assieds-toi droit, pieds ancrés et bassin face à l’avant. Croise les bras en posant les mains sur les épaules opposées.|Tourne doucement la poitrine d’un côté en gardant le bassin et les genoux face à l’avant. Reviens au centre et alterne.|Inspire pour t’allonger, expire en tournant.|Entraîner le bassin et les genoux dans la rotation.|Garde les deux mains sur les cuisses et tourne de quelques degrés.|Marque une respiration à l’amplitude confortable de chaque côté.'],
-  ['mobilite', 'chaise-flexion|Flexion avant assise|Seated forward bend|dos, hanches|accessible|assis|Chaise stable sans roulettes|Assieds-toi avec les pieds un peu écartés, bien à plat, et pose les mains sur les cuisses.|Incline doucement le buste depuis les hanches, pose les avant-bras sur les cuisses et garde la nuque dans l’axe. Redresse-toi lentement.|Expire en t’inclinant, inspire en revenant.|Forcer la descente ou se relever d’un coup.|Garde les mains sur les cuisses et incline-toi de quelques degrés.|Fais une ou deux respirations en appui avant de te redresser.'],
-  ['souffle', 'chaise-souffle|Respiration sur chaise|Seated breath awareness|côtes, abdomen, relâchement|accessible|assis|Chaise stable sans roulettes|Assieds-toi confortablement. Pose une main sur les côtes basses et l’autre sur le ventre.|Observe le léger mouvement sous les mains à l’inspiration, puis laisse le souffle ressortir librement, épaules détendues.|Respire à ton rythme, sans retenir l’air.|Forcer de grandes inspirations ou monter les épaules.|Pose les deux mains sur les cuisses et observe ton souffle.|Laisse l’expiration s’allonger un peu si c’est confortable.'],
+const mouvementsChaise = [
+  ['cardio', 'chaise-genoux-hauts|Montées de genoux avec appui|Supported high knees|hanches, jambes, cardio|accessible|debout|Chaise stable sans roulettes|Debout derrière la chaise, pose les mains légèrement sur le dossier, pieds sous les hanches.|Monte un genou vers la taille à une hauteur confortable, repose le pied puis enchaîne de l’autre côté. Garde un rythme actif et le buste droit.|Respire librement au rythme des montées.|Tirer sur le dossier ou basculer le buste vers l’arrière.|Monte les genoux moins haut.|Accélère légèrement tout en gardant les appuis stables.'],
+  ['cardio', 'chaise-pointes-arriere|Touches de pointes derrière|Supported alternating rear toe taps|jambes, fessiers, cardio|accessible|debout|Chaise stable sans roulettes|Debout derrière la chaise, pose les mains sur le haut du dossier et garde les genoux souples.|Touche le sol derrière toi avec la pointe d’un pied, ramène-le sous la hanche et alterne à un rythme régulier. Le poids reste surtout sur la jambe avant.|Respire sans bloquer le souffle.|Basculer le buste ou croiser les pieds.|Réduis la longueur du pas.|Enchaîne les touches un peu plus vite, sans saut.'],
+  ['cardio', 'chaise-touche-talon|Touches main-talon derrière|Supported heel-to-hand taps|ischio-jambiers, cardio, coordination|intermediaire|debout|Chaise stable sans roulettes|Debout à côté de la chaise, tiens le dossier de la main la plus proche. Garde la main libre près de la hanche.|Plie le genou du côté libre, amène le talon vers la fesse et approche la main du même côté. Repose le pied avec contrôle. À mi-temps, place-toi de l’autre côté de la chaise et change de jambe.|Respire régulièrement en enchaînant les gestes.|Tirer le pied vers la fesse ou se tordre pour forcer le contact.|Garde la main près de la hanche et monte simplement le talon.|Enchaîne plus vite si tu restes stable.'],
+  ['jambes', 'chaise-assis-debout|Squat assis-debout|Chair squat · Sit-to-stand|cuisses, fessiers|accessible|mixte|Chaise stable sans roulettes|Assieds-toi sur l’avant du siège, pieds à plat sous les genoux et bras vers l’avant.|Incline légèrement le buste et pousse dans les pieds pour te relever. Recule ensuite les hanches et rassieds-toi lentement, puis répète.|Expire en te levant, inspire en redescendant.|Te laisser tomber sur le siège ou faire rentrer les genoux.|Lève-toi d’un siège un peu plus haut.|Effleure le siège et remonte, sans rebond.'],
+  ['jambes', 'chaise-fente-arriere|Fentes arrière avec appui|Supported reverse lunge|cuisses, fessiers|intermediaire|debout|Chaise stable sans roulettes|Debout derrière la chaise, prends un appui léger sur le dossier, pieds espacés à la largeur des hanches.|Recule un pied et fléchis les deux genoux. Pousse dans le pied avant pour revenir debout, puis change de jambe.|Inspire en descendant, expire à la remontée.|S’appuyer de tout ton poids sur le dossier ou rentrer le genou avant.|Fais un petit pas et fléchis peu les genoux.|Descends plus lentement et remonte d’un geste tonique.'],
+  ['cardio', 'chaise-step-jack|Step jack assis|Seated step jack|jambes, épaules, cardio|accessible|assis|Chaise stable sans roulettes|Assieds-toi sur l’avant du siège, pieds proches à plat et bras fléchis.|Fais un pas de côté avec un pied en ouvrant les bras en V. Ramène le pied et les bras au centre, puis alterne. Garde toujours un pied bien ancré.|Garde un souffle régulier et le buste droit.|Te balancer sur un seul côté du siège ou forcer les bras trop haut.|Garde les bras à hauteur de poitrine.|Augmente le rythme sans rebondir sur le siège.'],
+  ['gainage', 'chaise-coude-genou|Coude-genou opposé assis|Seated cross-body crunch|abdominaux, obliques, coordination|intermediaire|assis|Chaise stable sans roulettes|Assieds-toi droit, pieds à plat, doigts aux tempes et coudes ouverts.|Monte un genou et tourne la poitrine pour rapprocher le coude opposé. Reviens au centre et alterne, en gardant le pied d’appui au sol.|Expire lors du rapprochement, inspire au retour.|Tirer sur la tête ou forcer le contact coude-genou.|Garde les bras croisés devant la poitrine et tourne moins.|Marque une courte pause à chaque rapprochement.'],
 ];
 
 function construire(famille, ligne, index) {
@@ -189,7 +189,7 @@ export const mouvementsAtlas = [
   ...reference,
   ...variantes.map(([famille, ligne]) => construire(famille, ligne)),
   ...mouvementsComplementaires.map(mouvement => ({ ...mouvement, paire: mouvement.id })),
-  ...yogaSurChaise.map(([dimension, ligne]) => ({
-    ...construire('yoga', ligne), discipline: 'yoga-chaise', dimension,
+  ...mouvementsChaise.map(([famille, ligne]) => ({
+    ...construire(famille, ligne), discipline: 'chaise-tonique',
   })),
 ];

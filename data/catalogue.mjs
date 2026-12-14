@@ -2,7 +2,7 @@ export const disciplines = {
   respiration: 'Respiration',
   mobilite: 'Mobilité',
   yoga: 'Yoga',
-  'yoga-chaise': 'Yoga sur chaise',
+  'chaise-tonique': 'Chaise tonique',
   qigong: 'Qi Gong',
   taichi: 'Tai-chi',
   pilates: 'Pilates',
