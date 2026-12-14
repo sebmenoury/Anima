@@ -2,7 +2,7 @@
 
 Corps, Souffle, Mouvement, Équilibre
 
-Anima propose huit séances issues des planches d’origine. Pour ces séances, les durées des mouvements et des récupérations se règlent en secondes. Par défaut, sept mouvements de 40 secondes et six récupérations de 3 secondes donnent une séance de 4 min 58 s. Le dernier réglage valide est mémorisé sur l’appareil.
+Anima propose huit séances issues des planches d’origine. Pour ces séances, les durées des mouvements et des récupérations se règlent en secondes. Par défaut, sept mouvements de 60 secondes et six récupérations de 3 secondes donnent une séance de 7 min 18 s. Le dernier réglage valide et les mouvements choisis pour chaque séance sont mémorisés sur l’appareil.
 
 L’atlas reprend les 80 mouvements de référence en huit familles et les complète par des variantes et des mouvements doux. Les 86 fiches disposent chacune de deux repères visuels. Les 80 fiches du référentiel donnent aussi les consignes écrites, les zones sollicitées, la respiration, les erreurs courantes et les variantes.
 

@@ -77,7 +77,10 @@ export function installerBoutonMiseAJour() {
   const enPratique = () => /^#pratique(?:\/|$)/.test(location.hash);
   const rendreVisible = () => { bouton.hidden = enPratique(); };
   rendreVisible();
-  window.addEventListener('hashchange', rendreVisible);
+  window.addEventListener('hashchange', () => {
+    rendreVisible();
+    if (!bouton.disabled) annoncer('');
+  });
 
   const cleAnnonce = 'anima-mise-a-jour-appliquee';
   try {

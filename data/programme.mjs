@@ -1,9 +1,9 @@
-export const cadenceParDefaut = Object.freeze({ mouvement: 40, recuperation: 3 });
+export const cadenceParDefaut = Object.freeze({ mouvement: 60, recuperation: 3 });
 
-export function cadenceValide(cadence) {
+export function cadenceValide(cadence, nombreMouvements = 7) {
   return Number.isSafeInteger(cadence?.mouvement) && cadence.mouvement > 0 &&
     Number.isSafeInteger(cadence.recuperation) && cadence.recuperation >= 0 &&
-    Number.isSafeInteger((cadence.mouvement + cadence.recuperation) * 7_000);
+    Number.isSafeInteger((cadence.mouvement + cadence.recuperation) * nombreMouvements * 1000);
 }
 
 const planches = [
@@ -42,7 +42,7 @@ export const programmes = planches.map(([id, nom, resume, dimension, position, m
 }));
 
 export function preparerSequence(seance, cadence = cadenceParDefaut) {
-  if (!cadenceValide(cadence)) throw new RangeError('Durées de séance invalides');
+  if (!cadenceValide(cadence, seance.sequence.length)) throw new RangeError('Durées de séance invalides');
   const { mouvement, recuperation } = cadence;
   return seance.sequence.flatMap((etape, index) => {
     const bloc = [{ ...etape, mouvementIndex: index, secondes: mouvement, phase: 'effort' }];

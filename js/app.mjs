@@ -11,6 +11,8 @@ const disciplinesAtlas = Object.fromEntries([...new Set(mouvements.map(mouvement
   .map(id => [id, disciplines[id]]));
 const seancesParId = new Map(programmes.map(programme => [programme.id, programme]));
 const cleCadence = 'anima-cadence';
+const cleSequences = 'anima-sequences';
+const sequencesPerso = chargerSequences();
 let cadence = chargerCadence();
 const lecteurs = new Map();
 let seance;
@@ -23,6 +25,10 @@ let disciplineChoisie = 'toutes';
 let familleChoisie = 'toutes';
 let dimensionChoisie = 'toutes';
 let recherche = '';
+let filtresOuverts = false;
+let positionAtlas = 0;
+let fichesNavigation = [];
+let retourFiche = '#explorer';
 let vueChrono;
 let animation = 0;
 let verrou;
@@ -45,10 +51,47 @@ function img(mouvement, options = '') {
   return '<img src="' + echapper(src) + '" alt="' + echapper(alt) + '" ' + options + '>';
 }
 
+function chargerSequences() {
+  const sequences = new Map();
+  try {
+    const donnees = JSON.parse(localStorage.getItem(cleSequences));
+    for (const [id, etapes] of Object.entries(donnees || {})) {
+      if (!seancesParId.has(id) || !Array.isArray(etapes) || !etapes.length) continue;
+      const valides = etapes.filter(etape => etape && parId.has(etape.mouvementId));
+      if (valides.length) sequences.set(id, valides.map(({ mouvementId, cote }) => ({
+        mouvementId,
+        cote: cote === 'droite' || cote === 'gauche' ? cote : undefined,
+      })));
+    }
+  } catch {
+    // Les séances de référence sont disponibles même sans stockage local.
+  }
+  return sequences;
+}
+
+function mouvementsProgramme(programme) {
+  return sequencesPerso.get(programme.id) || programme.sequence;
+}
+
+function nombreMaxMouvements() {
+  return Math.max(...programmes.flatMap(programme => [programme.sequence.length, mouvementsProgramme(programme).length]));
+}
+
+function memoriserSequence(id, etapes) {
+  if (etapes) sequencesPerso.set(id, etapes);
+  else sequencesPerso.delete(id);
+  lecteurs.delete(id);
+  try {
+    localStorage.setItem(cleSequences, JSON.stringify(Object.fromEntries(sequencesPerso)));
+  } catch {
+    // Les changements restent disponibles dans cette session.
+  }
+}
+
 function chargerCadence() {
   try {
     const conservee = JSON.parse(localStorage.getItem(cleCadence));
-    if (cadenceValide(conservee)) return conservee;
+    if (cadenceValide(conservee, nombreMaxMouvements())) return conservee;
   } catch {
     // Les réglages restent utilisables même sans stockage local.
   }
@@ -70,7 +113,7 @@ function dureeSequence(etapes) {
 }
 
 function dureeProgramme(programme) {
-  return dureeSequence(preparerSequence(programme, cadence));
+  return dureeSequence(preparerSequence({ ...programme, sequence: mouvementsProgramme(programme) }, cadence));
 }
 
 function formatDuree(secondes) {
@@ -84,7 +127,8 @@ function cleLecteur() {
 }
 
 function choisirSeance(id) {
-  seance = seancesParId.get(id) || programmes[0];
+  const programme = seancesParId.get(id) || programmes[0];
+  seance = { ...programme, sequence: mouvementsProgramme(programme) };
   const cle = cleLecteur();
   if (lecteurs.get(seance.id)?.cle !== cle) {
     const etapes = preparerSequence(seance, cadence);
@@ -111,21 +155,21 @@ function declencherChrono() {
   planifierLecture();
 }
 
+function miniature(mouvement, miroir = false) {
+  const source = srcMouvement(mouvement, miroir);
+  return source
+    ? `<img class="miniature" src="${echapper(source)}" alt="" width="140" height="70" loading="lazy" decoding="async">`
+    : '';
+}
+
 function carte(mouvement) {
   const libelle = familles[mouvement.famille] || disciplines[mouvement.discipline];
-  const visuel = srcMouvement(mouvement)
-    ? '<div class="card-image ' + (mouvement.paire ? 'paire' : '') + '">' + img(mouvement, 'loading="lazy" decoding="async"') + '</div>'
-    : '<div class="card-no-image" aria-hidden="true"><img src="./assets/marque.png" alt=""></div>';
-  return `
-    <a class="movement-card" href="#mouvement/${echapper(mouvement.id)}">
-      ${visuel}
-      <div class="card-body">
-        <p class="eyebrow">${echapper(libelle)}</p>
-        <h3>${echapper(mouvement.nom)}</h3>
-        <p>${echapper(mouvement.autreNom || mouvement.resume)}</p>
-        <span class="card-arrow" aria-hidden="true">↗</span>
-      </div>
-    </a>`;
+  return `<a class="liste-lien" href="#mouvement/${echapper(mouvement.id)}">
+    ${miniature(mouvement)}
+    <span class="liste-texte"><strong>${echapper(mouvement.nom)}</strong>
+      <small>${echapper(libelle)}</small></span>
+    <span class="liste-chevron" aria-hidden="true">›</span>
+  </a>`;
 }
 
 function accueil() {
@@ -147,25 +191,25 @@ function accueil() {
         <h2 id="titre-decouvrir">Choisir une séance</h2>
         <a href="#seances" class="text-link">Toutes les séances <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="featured-grid">${programmes.slice(0, 3).map(carteSeance).join('')}</div>
+      <div class="liste-compacte">${programmes.slice(0, 3).map(carteSeance).join('')}</div>
     </section>`;
 }
 
 function carteSeance(programme) {
-  const premier = parId.get(programme.sequence[0].mouvementId);
-  return `<a class="movement-card session-card" href="#seance/${programme.id}">
-      <div class="card-image ${premier.paire ? 'paire' : ''}">${img(premier, 'loading="lazy" decoding="async"')}</div>
-      <div class="card-body"><p class="eyebrow">${echapper(dimensions[programme.dimension])} · ${formatDuree(dureeProgramme(programme))}</p>
-      <h3>${echapper(programme.nom)}</h3><p>${echapper(programme.resume)}</p>
-      <span class="card-arrow" aria-hidden="true">↗</span></div>
-    </a>`;
+  const etapes = mouvementsProgramme(programme);
+  const premier = parId.get(etapes[0].mouvementId);
+  return `<a class="liste-lien" href="#seance/${programme.id}">
+    ${miniature(premier, etapes[0].cote === 'gauche')}
+    <span class="liste-texte"><strong>${echapper(programme.nom)}</strong>
+      <small>${etapes.length} mouvements · ${formatDuree(dureeProgramme(programme))}</small></span>
+    <span class="liste-chevron" aria-hidden="true">›</span>
+  </a>`;
 }
 
 function listeSeances() {
-  contenu.innerHTML = `<section class="interior">
-    <header class="page-heading"><h1>Séances</h1>
-      <p>Choisis une séance et règle la durée des mouvements et des récupérations.</p></header>
-    <div class="catalogue-grid sessions-grid">${programmes.map(carteSeance).join('')}</div>
+  contenu.innerHTML = `<section class="interior vue-compacte">
+    <header class="entete-compacte"><h1>Séances</h1></header>
+    <div class="liste-compacte" aria-label="Séances disponibles">${programmes.map(carteSeance).join('')}</div>
   </section>`;
 }
 
@@ -190,11 +234,12 @@ function filtrerMouvements() {
 
 function actualiserResultats() {
   const selection = filtrerMouvements();
-  const pluriel = selection.length > 1 ? 's' : '';
-  document.querySelector('#compte').textContent = selection.length + ' mouvement' + pluriel;
+  const actifs = [familleChoisie, disciplineChoisie, dimensionChoisie].filter(valeur => valeur !== 'toutes').length;
+  document.querySelector('#compte').textContent = selection.length + (selection.length === 1 ? ' mouvement' : ' mouvements');
+  document.querySelector('#ouvrir-filtres').textContent = actifs ? `Filtres (${actifs})` : 'Filtres';
   document.querySelector('#resultats').innerHTML = selection.length
     ? selection.map(carte).join('')
-    : '<p class="notice">Aucun mouvement trouvé. Essaie un autre mot ou élargis les filtres.</p>';
+    : '<p class="notice">Aucun mouvement trouvé.</p>';
 }
 
 function optionsFiltres(items, selection, tous) {
@@ -205,75 +250,42 @@ function optionsFiltres(items, selection, tous) {
 
 function explorer() {
   contenu.innerHTML = `
-    <section class="interior">
-      <header class="page-heading">
-        <p class="eyebrow">Le répertoire</p>
-        <h1>Atlas du mouvement</h1>
-        <p>80 mouvements de référence, complétés par des variantes et des mouvements de souffle.</p>
+    <section class="interior vue-compacte">
+      <header class="entete-compacte">
+        <h1>Atlas du mouvement</h1><p id="compte" role="status"></p>
       </header>
-      <div class="atlas-dimensions" aria-label="Les six dimensions du mouvement">
-        ${Object.entries(dimensions).map(([id, libelle]) =>
-          `<button class="pill" data-dimension="${id}" type="button" aria-pressed="${id === dimensionChoisie}">${libelle}</button>`
-        ).join('')}
+      <div class="recherche-atlas">
+        <label class="search" for="recherche"><span class="search-icon" aria-hidden="true"></span>
+          <input id="recherche" type="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" placeholder="Rechercher" value="${echapper(recherche)}">
+          <span class="sr-only">Rechercher un mouvement</span>
+        </label>
+        <button id="ouvrir-filtres" class="button secondary" type="button" aria-controls="filtres-atlas" aria-expanded="${filtresOuverts}">Filtres</button>
       </div>
-      <label class="search" for="recherche"><span class="search-icon" aria-hidden="true"></span>
-        <input id="recherche" type="search" enterkeyhint="search" autocapitalize="off" autocomplete="off" placeholder="Rechercher un mouvement" value="${echapper(recherche)}">
-        <span class="sr-only">Rechercher un mouvement</span>
-      </label>
-      <div class="filters atlas-filters">
-        <label>Famille<select id="filtre-famille">${optionsFiltres(familles, familleChoisie, 'Toutes les familles')}</select></label>
-        <label>Discipline<select id="filtre-discipline">${optionsFiltres(disciplinesAtlas, disciplineChoisie, 'Toutes les disciplines')}</select></label>
+      <div id="filtres-atlas" class="filtres-compacts" ${filtresOuverts ? '' : 'hidden'}>
+        <label>Famille<select id="filtre-famille" aria-label="Famille">${optionsFiltres(familles, familleChoisie, 'Toutes')}</select></label>
+        <label>Discipline<select id="filtre-discipline" aria-label="Discipline">${optionsFiltres(disciplinesAtlas, disciplineChoisie, 'Toutes')}</select></label>
+        <label>Dimension<select id="filtre-dimension" aria-label="Dimension">${optionsFiltres(dimensions, dimensionChoisie, 'Toutes')}</select></label>
       </div>
-      <p class="result-count" id="compte" role="status"></p>
-      <div class="catalogue-grid" id="resultats"></div>
+      <div class="liste-compacte" id="resultats"></div>
     </section>`;
+  const filtres = document.querySelector('#filtres-atlas');
+  const bouton = document.querySelector('#ouvrir-filtres');
+  bouton.addEventListener('click', () => {
+    filtresOuverts = !filtresOuverts;
+    filtres.hidden = !filtresOuverts;
+    bouton.setAttribute('aria-expanded', filtresOuverts);
+  });
   document.querySelector('#recherche').addEventListener('input', event => {
     recherche = event.target.value;
     actualiserResultats();
   });
-  document.querySelector('#filtre-famille').addEventListener('change', event => {
-    familleChoisie = event.target.value;
-    actualiserResultats();
-  });
-  document.querySelector('#filtre-discipline').addEventListener('change', event => {
-    disciplineChoisie = event.target.value;
-    actualiserResultats();
-  });
-  document.querySelector('.atlas-dimensions').addEventListener('click', event => {
-    const bouton = event.target.closest('button');
-    if (!bouton) return;
-    dimensionChoisie = dimensionChoisie === bouton.dataset.dimension ? 'toutes' : bouton.dataset.dimension;
-    for (const filtre of document.querySelectorAll('.atlas-dimensions button')) {
-      filtre.setAttribute('aria-pressed', filtre.dataset.dimension === dimensionChoisie);
-    }
+  filtres.addEventListener('change', () => {
+    familleChoisie = document.querySelector('#filtre-famille').value;
+    disciplineChoisie = document.querySelector('#filtre-discipline').value;
+    dimensionChoisie = document.querySelector('#filtre-dimension').value;
     actualiserResultats();
   });
   actualiserResultats();
-}
-
-const motifsZones = {
-  tete: /cervicales|nuque/,
-  epaules: /epaules|omoplates/,
-  bras: /bras|triceps/,
-  torse: /thoracique|pectoraux|dos/,
-  centre: /abdominaux|obliques|flancs|tronc|ventre|posture/,
-  bassin: /hanches|bassin|fessiers|psoas/,
-  cuisses: /cuisses|jambes|quadriceps|adducteurs|ischio-jambiers/,
-  pieds: /mollets|chevilles|pieds|appuis/,
-};
-
-function carteZones(mouvement) {
-  const regions = Object.keys(motifsZones);
-  const actives = new Set(mouvement.zones.flatMap(zone =>
-    regions.filter(region => motifsZones[region].test(normaliser(zone)))));
-  return `<div class="zones-atlas">
-    ${actives.size ? `<div class="silhouette" aria-hidden="true">${regions.map(region =>
-      `<span class="zone zone-${region} ${actives.has(region) ? 'zone-active' : ''}"></span>`).join('')}</div>` : ''}
-    <div><h2>Zones sollicitées</h2><ul class="zone-tags">${mouvement.zones.map(zone => {
-      const region = regions.find(nom => motifsZones[nom].test(normaliser(zone)));
-      return `<li class="region-${region || 'autre'}">${echapper(zone)}</li>`;
-    }).join('')}</ul></div>
-  </div>`;
 }
 
 const legendesParDefaut = ['Départ', 'Arrivée'];
@@ -291,34 +303,53 @@ function visuelFiche(mouvement) {
 }
 
 function fiche(mouvement) {
-  const visuel = visuelFiche(mouvement);
+  const index = fichesNavigation.indexOf(mouvement.id);
+  const voisin = sens => fichesNavigation[index + sens];
+  const lienVoisin = (sens, fleche, libelle) => voisin(sens)
+    ? `<a class="fiche-fleche" href="#mouvement/${voisin(sens)}" aria-label="${libelle}">${fleche}</a>`
+    : `<span class="fiche-fleche" aria-hidden="true">${fleche}</span>`;
   const pas = mouvement.depart ? [mouvement.depart, mouvement.arrivee] : mouvement.etapes;
   contenu.innerHTML = `
-    <section class="interior">
-      <a class="back" href="#explorer"><span aria-hidden="true">←</span> Atlas du mouvement</a>
-      <article class="detail detail-atlas ${visuel ? '' : 'sans-visuel'}">
-        ${visuel}
-        <div class="detail-body">
-          <p class="eyebrow">${echapper(familles[mouvement.famille] || disciplines[mouvement.discipline])}</p>
-          <h1>${echapper(mouvement.nom)}</h1>
-          <p class="lede">${echapper(mouvement.autreNom || mouvement.resume)}</p>
-          <ul class="facts">
-            <li>${echapper(mouvement.niveau)}</li><li>${echapper(mouvement.position)}</li>
-            <li>${echapper(mouvement.materiel.join(', ') || 'Sans matériel')}</li>
-          </ul>
-          <h2>Le mouvement</h2>
-          <ol class="instructions">${pas.map(etape => `<li>${echapper(etape)}</li>`).join('')}</ol>
-          ${mouvement.respiration ? `<div class="fiche-conseils">
-            <h2>Respiration</h2><p>${echapper(mouvement.respiration)}</p>
-            <h2>À éviter</h2><p>${echapper(mouvement.erreur)}</p>
-            <h2>Variantes</h2>
-            <dl><dt>Plus accessible</dt><dd>${echapper(mouvement.facile)}</dd>
-            <dt>Progression</dt><dd>${echapper(mouvement.avance)}</dd></dl>
-          </div>` : ''}
-          ${carteZones(mouvement)}
-        </div>
+    <section class="interior vue-compacte vue-fiche">
+      <div class="navigation-fiche">
+        <a class="back" href="${retourFiche}"><span aria-hidden="true">←</span> ${retourFiche === '#explorer' ? 'Atlas' : 'Séance'}</a>
+        <nav aria-label="Parcourir les fiches">
+          ${lienVoisin(-1, '‹', 'Mouvement précédent')}
+          <span>${index + 1} / ${fichesNavigation.length}</span>
+          ${lienVoisin(1, '›', 'Mouvement suivant')}
+        </nav>
+      </div>
+      <article class="fiche-compacte">
+        <header class="entete-compacte"><h1>${echapper(mouvement.nom)}</h1></header>
+        <p class="fiche-meta">${[mouvement.autreNom, mouvement.niveau, mouvement.position, mouvement.materiel.join(', ')].filter(Boolean).map(echapper).join(' · ')}</p>
+        ${visuelFiche(mouvement)}
+        <ol class="instructions">${pas.map(etape => `<li>${echapper(etape)}</li>`).join('')}</ol>
+        <dl class="fiche-infos">
+          ${[
+            ['Zones sollicitées', mouvement.zones.join(', ')],
+            ['Respiration', mouvement.respiration],
+            ['À éviter', mouvement.erreur],
+            ['Plus accessible', mouvement.facile],
+            ['Progression', mouvement.avance],
+          ].filter(([, valeur]) => valeur).map(([label, valeur]) => `<div><dt>${label}</dt><dd>${echapper(valeur)}</dd></div>`).join('')}
+        </dl>
       </article>
     </section>`;
+  const article = contenu.querySelector('.fiche-compacte');
+  let debut;
+  article.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType === 'touch') debut = { x: event.clientX, y: event.clientY };
+  });
+  article.addEventListener('pointercancel', () => { debut = undefined; });
+  article.addEventListener('pointerup', event => {
+    if (!debut || !event.isPrimary) return;
+    const dx = event.clientX - debut.x;
+    const dy = event.clientY - debut.y;
+    debut = undefined;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < 1.4 * Math.abs(dy)) return;
+    const id = voisin(dx < 0 ? 1 : -1);
+    if (id) location.hash = '#mouvement/' + id;
+  });
 }
 
 function nomEtape(mouvement, etape) {
@@ -327,44 +358,46 @@ function nomEtape(mouvement, etape) {
 }
 
 function vueSeance() {
-  const materiel = [...new Set(seance.sequence.flatMap(etape => parId.get(etape.mouvementId).materiel))];
-  const premier = parId.get(seance.sequence[0].mouvementId);
   contenu.innerHTML = `
-    <section class="interior narrow">
-      <a class="back" href="#seances"><span aria-hidden="true">←</span> Toutes les séances</a>
-      <div class="session-overview">
-        <div class="session-intro">
-          <p class="eyebrow">${echapper(dimensions[seance.dimension])}</p>
-          <h1>${echapper(seance.nom)}</h1>
-          <p class="lede">${echapper(seance.resume)}</p>
-          <ul class="facts">
-            <li id="duree-seance" aria-live="polite">${formatDuree(duree)}</li>
-            <li>${echapper(seance.position)}</li>
-            <li>${echapper(materiel.join(', ') || 'Sans matériel')}</li>
-          </ul>
-          <form id="preparer-seance">
-            <fieldset class="reglages-cadence">
-              <legend>Durées en secondes</legend>
-              <label>Durée du mouvement
-                <input id="duree-mouvement" type="number" inputmode="numeric" min="1" step="1" value="${cadence.mouvement}" required>
-              </label>
-              <label>Durée de récupération
-                <input id="duree-recuperation" type="number" inputmode="numeric" min="0" step="1" value="${cadence.recuperation}" required>
-              </label>
-              <p id="aide-cadence" role="status">La récupération s’applique entre les mouvements.</p>
-            </fieldset>
-            <button type="submit" class="button primary play" id="lancer">${libelleLancement()}</button>
-          </form>
+    <section class="interior vue-compacte vue-seance">
+      <a class="back" href="#seances"><span aria-hidden="true">←</span> Séances</a>
+      <header class="entete-compacte"><h1>${echapper(seance.nom)}</h1>
+        <p id="duree-seance" aria-live="polite">${formatDuree(duree)}</p></header>
+      <p class="fiche-meta" id="materiel-seance"></p>
+      <form id="preparer-seance" class="preparer-compact">
+        <fieldset class="reglages-cadence">
+          <legend class="sr-only">Durées en secondes</legend>
+          <label>Mouvement (s)
+            <input id="duree-mouvement" type="number" inputmode="numeric" min="1" step="1" value="${cadence.mouvement}" required aria-label="Durée du mouvement en secondes">
+          </label>
+          <label>Récupération (s)
+            <input id="duree-recuperation" type="number" inputmode="numeric" min="0" step="1" value="${cadence.recuperation}" required aria-label="Durée de récupération en secondes">
+          </label>
+        </fieldset>
+        <button type="submit" class="button primary play" id="lancer">${libelleLancement()}</button>
+        <p id="aide-cadence" role="status"></p>
+      </form>
+      <section class="sequence-compacte" aria-labelledby="titre-sequence">
+        <div class="entete-sequence">
+          <h2 id="titre-sequence"></h2>
+          <button type="button" class="button secondary" id="modifier-seance" aria-pressed="false">Modifier</button>
         </div>
-        <div class="session-photo ${premier.paire ? 'paire' : ''}">${img(premier)}</div>
-      </div>
-      <section class="sequence" aria-labelledby="titre-sequence">
-        <h2 id="titre-sequence">Les ${seance.sequence.length} mouvements</h2>
-        <ol>${seance.sequence.map(etape => {
-          const mouvement = parId.get(etape.mouvementId);
-          return `<li><a href="#mouvement/${mouvement.id}">${echapper(nomEtape(mouvement, etape))}</a><time>${formatTemps(cadence.mouvement * 1000)}</time></li>`;
-        }).join('')}</ol>
+        <div id="actions-seance" hidden>
+          <button type="button" class="button secondary" id="ajouter-etape">+ Ajouter un mouvement</button>
+          <button type="button" class="text-link" id="reinitialiser-seance">Réinitialiser</button>
+        </div>
+        <p class="sr-only" id="statut-edition" role="status"></p>
+        <ol class="liste-compacte" id="etapes-seance"></ol>
       </section>
+      <dialog id="choisir-mouvement" class="dialog-mouvements" aria-labelledby="titre-choix">
+        <div class="entete-compacte">
+          <h2 id="titre-choix">Choisir un mouvement</h2>
+          <button type="button" class="button secondary" id="fermer-choix">Fermer</button>
+        </div>
+        <label class="sr-only" for="recherche-choix">Rechercher dans les mouvements</label>
+        <input type="search" id="recherche-choix" placeholder="Nom du mouvement" autocomplete="off">
+        <div class="liste-compacte" id="resultats-choix"></div>
+      </dialog>
     </section>`;
   const formulaire = document.querySelector('#preparer-seance');
   const bouton = document.querySelector('#lancer');
@@ -372,27 +405,151 @@ function vueSeance() {
   const recuperation = document.querySelector('#duree-recuperation');
   const aide = document.querySelector('#aide-cadence');
   const total = document.querySelector('#duree-seance');
-  const dureesMouvements = document.querySelectorAll('.sequence time');
+  const titre = document.querySelector('#titre-sequence');
+  const liste = document.querySelector('#etapes-seance');
+  const materiel = document.querySelector('#materiel-seance');
+  const modifier = document.querySelector('#modifier-seance');
+  const actions = document.querySelector('#actions-seance');
+  const reinitialiser = document.querySelector('#reinitialiser-seance');
+  const annonce = document.querySelector('#statut-edition');
+  const dialogue = document.querySelector('#choisir-mouvement');
+  const rechercheChoix = document.querySelector('#recherche-choix');
+  const resultatsChoix = document.querySelector('#resultats-choix');
+  let edition = false;
+  let indexRemplace;
+  let boutonRetour;
 
-  formulaire.addEventListener('input', () => {
+  function rafraichirCadence() {
     const nouvelle = { mouvement: mouvement.valueAsNumber, recuperation: recuperation.valueAsNumber };
-    const valide = cadenceValide(nouvelle);
+    const valide = cadenceValide(nouvelle, nombreMaxMouvements());
     bouton.disabled = !valide;
-    ecrire(aide, valide
-      ? 'La récupération s’applique entre les mouvements.'
-      : 'Saisis des durées entières, avec un mouvement d’au moins 1 seconde.');
+    ecrire(aide, valide ? '' : 'Saisis des durées entières, avec un mouvement d’au moins 1 seconde.');
     if (!valide) return;
     memoriserCadence(nouvelle);
     ecrire(total, formatDuree(dureeProgramme(seance)));
     ecrire(bouton, libelleLancement());
-    for (const temps of dureesMouvements) ecrire(temps, formatTemps(cadence.mouvement * 1000));
-  });
+    for (const temps of liste.querySelectorAll('time')) ecrire(temps, formatTemps(cadence.mouvement * 1000));
+  }
+
+  function afficherEtapes() {
+    const etapes = seance.sequence;
+    const nombre = etapes.length;
+    const listeMateriel = [...new Set(etapes.flatMap(etape => parId.get(etape.mouvementId).materiel))];
+    ecrire(materiel, listeMateriel.length ? listeMateriel.join(', ') : 'Sans matériel');
+    ecrire(titre, nombre + (nombre === 1 ? ' mouvement' : ' mouvements'));
+    reinitialiser.hidden = !sequencesPerso.has(seance.id);
+    liste.innerHTML = etapes.map((etape, index) => {
+      const ficheEtape = parId.get(etape.mouvementId);
+      const nom = echapper(nomEtape(ficheEtape, etape));
+      return `<li>
+        <a class="liste-lien" href="#mouvement/${ficheEtape.id}">
+          ${miniature(ficheEtape, etape.cote === 'gauche')}
+          <span class="liste-texte"><strong>${nom}</strong></span>
+          <time>${formatTemps(cadence.mouvement * 1000)}</time>
+        </a>
+        ${edition ? `<div class="actions-etape">
+          <button type="button" data-action="remplacer" data-index="${index}" aria-label="Remplacer ${nom}">Remplacer</button>
+          <button type="button" data-action="monter" data-index="${index}" aria-label="Monter ${nom}" ${index === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" data-action="descendre" data-index="${index}" aria-label="Descendre ${nom}" ${index === nombre - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" data-action="retirer" data-index="${index}" aria-label="Retirer ${nom}" ${nombre === 1 ? 'disabled' : ''}>Retirer</button>
+        </div>` : ''}
+      </li>`;
+    }).join('');
+    rafraichirCadence();
+  }
+
+  function changerSequence(etapes, message) {
+    memoriserSequence(seance.id, etapes);
+    choisirSeance(seance.id);
+    afficherEtapes();
+    ecrire(annonce, message);
+  }
+
+  function afficherChoix() {
+    const mots = normaliser(rechercheChoix.value).split(/\s+/).filter(Boolean);
+    const choix = mouvements.filter(ficheEtape => {
+      const texte = normaliser([ficheEtape.nom, ficheEtape.autreNom, ...ficheEtape.zones].join(' '));
+      return mots.every(mot => texte.includes(mot));
+    });
+    resultatsChoix.innerHTML = choix.length ? choix.map(ficheEtape =>
+      `<button class="liste-lien" type="button" data-mouvement="${ficheEtape.id}">
+        ${miniature(ficheEtape)}
+        <span class="liste-texte"><strong>${echapper(ficheEtape.nom)}</strong></span>
+        <span aria-hidden="true">${indexRemplace === undefined ? '+' : '↵'}</span>
+      </button>`
+    ).join('') : '<p class="notice">Aucun mouvement trouvé.</p>';
+  }
+
+  function ouvrirChoix(index, declencheur) {
+    indexRemplace = index;
+    boutonRetour = declencheur;
+    document.querySelector('#titre-choix').textContent = index === undefined ? 'Ajouter un mouvement' : 'Remplacer un mouvement';
+    rechercheChoix.value = '';
+    afficherChoix();
+    dialogue.showModal();
+  }
+
+  formulaire.addEventListener('input', rafraichirCadence);
   formulaire.addEventListener('submit', event => {
     event.preventDefault();
     if (bouton.disabled) return;
     demarrageDemande = true;
     location.hash = '#pratique/' + seance.id;
   });
+  modifier.addEventListener('click', () => {
+    edition = !edition;
+    modifier.setAttribute('aria-pressed', edition);
+    modifier.textContent = edition ? 'Terminé' : 'Modifier';
+    actions.hidden = !edition;
+    afficherEtapes();
+  });
+  document.querySelector('#ajouter-etape').addEventListener('click', event => ouvrirChoix(undefined, event.currentTarget));
+  reinitialiser.addEventListener('click', () => {
+    changerSequence(null, 'Séance réinitialisée.');
+    modifier.focus();
+  });
+  liste.addEventListener('click', event => {
+    const commande = event.target.closest('button[data-action]');
+    if (!commande || commande.disabled) return;
+    const index = Number(commande.dataset.index);
+    const etapes = [...seance.sequence];
+    const action = commande.dataset.action;
+    if (action === 'remplacer') {
+      ouvrirChoix(index, commande);
+    } else if (action === 'retirer') {
+      etapes.splice(index, 1);
+      changerSequence(etapes, 'Mouvement retiré.');
+      modifier.focus();
+    } else {
+      const destination = index + (action === 'monter' ? -1 : 1);
+      [etapes[index], etapes[destination]] = [etapes[destination], etapes[index]];
+      changerSequence(etapes, 'Mouvement déplacé.');
+      const prochain = liste.querySelector(`[data-action="${action}"][data-index="${destination}"]`);
+      (prochain.disabled ? modifier : prochain).focus();
+    }
+  });
+  rechercheChoix.addEventListener('input', afficherChoix);
+  document.querySelector('#fermer-choix').addEventListener('click', () => dialogue.close());
+  dialogue.addEventListener('close', () => (boutonRetour?.isConnected ? boutonRetour : modifier).focus());
+  resultatsChoix.addEventListener('click', event => {
+    const commande = event.target.closest('button[data-mouvement]');
+    if (!commande) return;
+    const mouvementId = commande.dataset.mouvement;
+    const etapes = [...seance.sequence];
+    if (indexRemplace === undefined) {
+      if (!cadenceValide(cadence, etapes.length + 1)) {
+        dialogue.close();
+        ecrire(aide, 'Réduis les durées avant d’ajouter un mouvement.');
+        return;
+      }
+      etapes.push({ mouvementId });
+    } else if (etapes[indexRemplace].mouvementId !== mouvementId) {
+      etapes[indexRemplace] = { mouvementId };
+    }
+    changerSequence(etapes, indexRemplace === undefined ? 'Mouvement ajouté.' : 'Mouvement remplacé.');
+    dialogue.close();
+  });
+  afficherEtapes();
 }
 
 function dessinerPratique() {
@@ -561,6 +718,20 @@ function afficherPage({ initial = false } = {}) {
     ? route
     : 'accueil';
 
+  const anciennePage = page;
+  if (anciennePage === 'explorer' && prochainePage === 'mouvement') positionAtlas = window.scrollY;
+  if (prochainePage === 'mouvement' && anciennePage !== 'mouvement') {
+    retourFiche = anciennePage === 'seance' ? '#seance/' + seance.id : '#explorer';
+    const ids = anciennePage === 'seance' ? seance.sequence.map(etape => etape.mouvementId)
+      : anciennePage === 'explorer' ? filtrerMouvements().map(mouvement => mouvement.id)
+      : mouvements.map(mouvement => mouvement.id);
+    fichesNavigation = [...new Set(ids)];
+  }
+  if (prochainePage === 'mouvement' && !fichesNavigation.includes(id)) {
+    fichesNavigation = mouvements.map(mouvement => mouvement.id);
+    retourFiche = '#explorer';
+  }
+
   if (page === 'pratique') {
     cancelAnimationFrame(animation);
     chrono.pause();
@@ -593,7 +764,8 @@ function afficherPage({ initial = false } = {}) {
     ? 'Anima — Corps, Souffle, Mouvement, Équilibre'
     : contenu.querySelector('h1').textContent.trim() + ' — Anima';
   if (!initial) {
-    window.scrollTo(0, 0);
+    const retourAtlas = anciennePage === 'mouvement' && page === 'explorer';
+    window.scrollTo(0, retourAtlas ? positionAtlas : 0);
     contenu.focus({ preventScroll: true });
   }
 }

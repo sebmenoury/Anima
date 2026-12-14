@@ -32,14 +32,14 @@ test('les 86 fiches illustrées et les icônes sont disponibles hors ligne', asy
 test('démarrage, pause, reprise et fin se déroulent correctement', () => {
   let temps = 0;
   const chrono = creerChrono(sequence, () => temps);
-  assert.equal(chrono.lire().totalRestant, 298_000);
+  assert.equal(chrono.lire().totalRestant, 438_000);
   chrono.demarrer();
   temps += 12_500;
-  assert.equal(chrono.pause().restant, 27_500);
+  assert.equal(chrono.pause().restant, 47_500);
   temps += 100_000;
-  assert.equal(chrono.lire().restant, 27_500);
+  assert.equal(chrono.lire().restant, 47_500);
   chrono.demarrer();
-  temps += 27_500;
+  temps += 47_500;
   assert.equal(chrono.lire().index, 1);
   assert.equal(chrono.lire().restant, 3000);
   for (const etape of sequence.slice(1)) {
@@ -47,7 +47,7 @@ test('démarrage, pause, reprise et fin se déroulent correctement', () => {
     chrono.lire();
   }
   assert.deepEqual(chrono.lire(), { index: 12, restant: 0, actif: false, termine: true, totalRestant: 0 });
-  assert.equal(chrono.recommencer().totalRestant, 298_000);
+  assert.equal(chrono.recommencer().totalRestant, 438_000);
   assert.equal(chrono.lire().actif, false);
 });
 
@@ -60,7 +60,7 @@ test('les commandes manuelles gardent le minuteur en pause quand la séance est 
   for (const _ of sequence) chrono.suivant();
   assert.equal(chrono.lire().index, 12);
   assert.equal(chrono.lire().termine, false);
-  assert.equal(formatTemps(297_900), '04:58');
+  assert.equal(formatTemps(437_900), '07:18');
   assert.equal(formatTemps(0), '00:00');
 });
 
@@ -79,7 +79,7 @@ test('les 80 références conservent leurs numéros et leurs huit familles', asy
   }
 });
 
-test('les huit planches contiennent chacune sept mouvements illustrés et durent 298 secondes par défaut', async () => {
+test('les huit planches contiennent chacune sept mouvements illustrés et durent 438 secondes par défaut', async () => {
   const { mouvementsAtlas } = await import('../data/atlas.mjs');
   const listeCache = await cheminsHorsLigne();
   const parId = new Map(mouvementsAtlas.map(m => [m.id, m]));
@@ -99,8 +99,8 @@ test('les huit planches contiennent chacune sept mouvements illustrés et durent
     }
     const sequence = preparerSequence(planche);
     assert.equal(sequence.length, 13);
-    assert.equal(sequence.reduce((total, etape) => total + etape.secondes, 0), 298);
-    assert.deepEqual(sequence.map(etape => etape.secondes), [40, 3, 40, 3, 40, 3, 40, 3, 40, 3, 40, 3, 40]);
+    assert.equal(sequence.reduce((total, etape) => total + etape.secondes, 0), 438);
+    assert.deepEqual(sequence.map(etape => etape.secondes), [60, 3, 60, 3, 60, 3, 60, 3, 60, 3, 60, 3, 60]);
     assert.deepEqual(sequence.filter(etape => etape.phase === 'effort').map(etape => etape.mouvementId),
       planche.sequence.map(etape => etape.mouvementId));
     assert.equal(sequence.at(-1).phase, 'effort');

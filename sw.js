@@ -1,4 +1,4 @@
-const VERSION = '0.2.3';
+const VERSION = '0.3.0';
 const CACHE = 'anima-v' + VERSION;
 const SOURCES = [
   './', './index.html', './styles.css', './manifest.webmanifest',
